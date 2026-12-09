@@ -1,0 +1,402 @@
+{
+ "description": "Synthetic conversation for demo/smoke tests ONLY. Not an evaluation dataset.",
+ "session_id": "demo_session",
+ "messages": [
+  {
+   "message_id": "m01",
+   "speaker": "alice",
+   "content": "Kickoff: we are building a streaming retrieval assistant for real-time conversations.",
+   "timestamp": "2026-11-09T18:01:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m02",
+   "speaker": "bob",
+   "content": "Hard constraint: the demo must run on CPU-only laptops, we have no GPU available.",
+   "timestamp": "2026-11-09T18:02:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m03",
+   "speaker": "alice",
+   "content": "The retrieval latency target is under 250 ms per query.",
+   "timestamp": "2026-11-09T18:03:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m04",
+   "speaker": "carol",
+   "content": "For the backend I am torn between Flask and FastAPI.",
+   "timestamp": "2026-11-09T18:04:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m05",
+   "speaker": "bob",
+   "content": "FastAPI looks better because of native async and WebSocket support. Let's go with FastAPI.",
+   "timestamp": "2026-11-09T18:05:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m06",
+   "speaker": "alice",
+   "content": "Agreed, the backend framework is FastAPI.",
+   "timestamp": "2026-11-09T18:06:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m07",
+   "speaker": "dave",
+   "content": "Anyone up for lunch at the canteen?",
+   "timestamp": "2026-11-09T18:07:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m08",
+   "speaker": "carol",
+   "content": "Vector database candidates are Chroma, Qdrant and FAISS.",
+   "timestamp": "2026-11-09T18:08:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m09",
+   "speaker": "bob",
+   "content": "Qdrant has a local persistent mode and payload filtering, so we pick Qdrant for vector storage.",
+   "timestamp": "2026-11-09T18:09:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m10",
+   "speaker": "alice",
+   "content": "Great, Qdrant it is.",
+   "timestamp": "2026-11-09T18:10:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m11",
+   "speaker": "dave",
+   "content": "Did anyone watch the cricket match last night?",
+   "timestamp": "2026-11-09T18:11:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m12",
+   "speaker": "carol",
+   "content": "Embedding model idea: BAAI/bge-small-en-v1.5 is small enough to run on CPU.",
+   "timestamp": "2026-11-09T18:12:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m13",
+   "speaker": "bob",
+   "content": "Yes, bge-small with 384 dimensions.",
+   "timestamp": "2026-11-09T18:13:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m14",
+   "speaker": "alice",
+   "content": "We decided on reciprocal rank fusion to combine the dense and sparse results.",
+   "timestamp": "2026-11-09T18:14:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m15",
+   "speaker": "dave",
+   "content": "The sparse side will use SQLite FTS5 with BM25 ranking.",
+   "timestamp": "2026-11-09T18:15:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m16",
+   "speaker": "carol",
+   "content": "Reminder: the team meeting moves to Thursday at 4 pm.",
+   "timestamp": "2026-11-09T18:16:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m17",
+   "speaker": "bob",
+   "content": "Chunking: start with one chunk per message, and compare against merged adjacent messages later.",
+   "timestamp": "2026-11-09T18:17:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m18",
+   "speaker": "alice",
+   "content": "Privacy: no real user data in the repository, only synthetic conversations.",
+   "timestamp": "2026-11-09T18:18:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m19",
+   "speaker": "dave",
+   "content": "I will write the WebSocket ingestion handler this week.",
+   "timestamp": "2026-11-09T18:19:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m20",
+   "speaker": "carol",
+   "content": "The coffee machine on the third floor is broken again.",
+   "timestamp": "2026-11-09T18:20:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m21",
+   "speaker": "bob",
+   "content": "Cache design: an in-memory LRU cache keyed by session and query.",
+   "timestamp": "2026-11-09T18:21:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m22",
+   "speaker": "alice",
+   "content": "The mentor wants multiple assistants querying the same session in parallel.",
+   "timestamp": "2026-11-09T18:22:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m23",
+   "speaker": "dave",
+   "content": "Each request carries session_id, assistant_id and query_id so results never get mixed between sessions.",
+   "timestamp": "2026-11-09T18:23:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m24",
+   "speaker": "carol",
+   "content": "Benchmark plan: Recall@5, MRR and p95 latency.",
+   "timestamp": "2026-11-09T18:24:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m25",
+   "speaker": "bob",
+   "content": "The Lost in the Middle paper says LLMs ignore evidence buried mid-context, so we keep the context short.",
+   "timestamp": "2026-11-09T18:25:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m26",
+   "speaker": "alice",
+   "content": "Holiday schedule: the lab is closed next Friday.",
+   "timestamp": "2026-11-09T18:26:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m27",
+   "speaker": "dave",
+   "content": "Deployment: run uvicorn locally first, Docker later.",
+   "timestamp": "2026-11-09T18:27:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m28",
+   "speaker": "carol",
+   "content": "Sparse retrieval handles exact terms like error codes very well.",
+   "timestamp": "2026-11-09T18:28:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m29",
+   "speaker": "bob",
+   "content": "Dense retrieval handles paraphrases better.",
+   "timestamp": "2026-11-09T18:29:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m30",
+   "speaker": "alice",
+   "content": "Assistant interface: POST /retrieve returns ranked evidence with source message IDs.",
+   "timestamp": "2026-11-09T18:30:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m31",
+   "speaker": "dave",
+   "content": "Does anyone have a phone charger I can borrow?",
+   "timestamp": "2026-11-09T18:31:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m32",
+   "speaker": "carol",
+   "content": "Index freshness goal: messages should be searchable within a second of arrival.",
+   "timestamp": "2026-11-09T18:32:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m33",
+   "speaker": "bob",
+   "content": "Update: the demo laptop now has an RTX 3060 GPU, so the CPU-only constraint is relaxed and GPU is optional.",
+   "timestamp": "2026-11-09T18:33:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m34",
+   "speaker": "alice",
+   "content": "Reminder to book the meeting room for the review.",
+   "timestamp": "2026-11-09T18:34:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m35",
+   "speaker": "dave",
+   "content": "Test plan: pytest for ingestion, retrieval and concurrency.",
+   "timestamp": "2026-11-09T18:35:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m36",
+   "speaker": "carol",
+   "content": "The mentor asked us to study MoshiRAG.",
+   "timestamp": "2026-11-09T18:36:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m37",
+   "speaker": "bob",
+   "content": "The weekly report is due on Monday.",
+   "timestamp": "2026-11-09T18:37:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m38",
+   "speaker": "alice",
+   "content": "Change of plan: default chunking becomes merged adjacent messages instead of one chunk per message, because short replies lose context.",
+   "timestamp": "2026-11-09T18:38:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m39",
+   "speaker": "dave",
+   "content": "I will set the merge window to 3 messages.",
+   "timestamp": "2026-11-09T18:39:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m40",
+   "speaker": "carol",
+   "content": "Evaluation will cover three domains, datasets still undecided.",
+   "timestamp": "2026-11-09T18:40:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m41",
+   "speaker": "bob",
+   "content": "Open question: does the 250 ms target include embedding the query?",
+   "timestamp": "2026-11-09T18:41:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m42",
+   "speaker": "alice",
+   "content": "Someone should book the demo room.",
+   "timestamp": "2026-11-09T18:42:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m43",
+   "speaker": "dave",
+   "content": "Rate limiting is out of scope for now.",
+   "timestamp": "2026-11-09T18:43:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m44",
+   "speaker": "carol",
+   "content": "Logging: structured logs carrying the query_id for tracing.",
+   "timestamp": "2026-11-09T18:44:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m45",
+   "speaker": "bob",
+   "content": "Sequential queries: retrieve earlier decisions and collate them before generating the answer.",
+   "timestamp": "2026-11-09T18:45:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "m46",
+   "speaker": "alice",
+   "content": "Let's wrap up, next sync on Monday.",
+   "timestamp": "2026-11-09T18:46:00Z",
+   "metadata": {}
+  }
+ ],
+ "queries": [
+  {
+   "query_id": "q01",
+   "query": "Which backend framework did we choose?",
+   "relevant_message_ids": [
+    "m05",
+    "m06"
+   ],
+   "note": "single-hop, answer is ~40 messages back"
+  },
+  {
+   "query_id": "q02",
+   "query": "What vector database are we using for storage?",
+   "relevant_message_ids": [
+    "m09",
+    "m10"
+   ],
+   "note": "single-hop"
+  },
+  {
+   "query_id": "q03",
+   "query": "Which embedding model and how many dimensions?",
+   "relevant_message_ids": [
+    "m12",
+    "m13"
+   ],
+   "note": "single-hop"
+  },
+  {
+   "query_id": "q04",
+   "query": "What is the CPU-only GPU constraint for the demo?",
+   "relevant_message_ids": [
+    "m02",
+    "m33"
+   ],
+   "note": "constraint + later change"
+  },
+  {
+   "query_id": "q05",
+   "query": "What is the default chunking strategy now?",
+   "relevant_message_ids": [
+    "m38",
+    "m39"
+   ],
+   "note": "decision reversed later (m17 is the superseded decision)"
+  },
+  {
+   "query_id": "q06",
+   "query": "How should we connect the vector database and the backend?",
+   "relevant_message_ids": [
+    "m06",
+    "m10"
+   ],
+   "note": "multi-hop / sequential: needs both decisions"
+  },
+  {
+   "query_id": "q07",
+   "query": "How do we combine dense and sparse results?",
+   "relevant_message_ids": [
+    "m14",
+    "m15"
+   ],
+   "note": "single-hop"
+  },
+  {
+   "query_id": "q08",
+   "query": "How do we stop parallel assistant requests mixing results?",
+   "relevant_message_ids": [
+    "m22",
+    "m23"
+   ],
+   "note": "single-hop"
+  }
+ ]
+}

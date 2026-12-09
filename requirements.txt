@@ -1,0 +1,11 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+qdrant-client>=1.9
+numpy>=1.26
+httpx>=0.27
+websockets>=12.0
+pytest>=8.0
+pytest-asyncio>=0.23
+# Optional (real embeddings / reranking; needs HuggingFace access):
+# sentence-transformers>=3.0
