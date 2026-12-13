@@ -1,0 +1,16 @@
+{
+ "embedder": "hash",
+ "mode": "keyword",
+ "method": "hybrid",
+ "k": 3,
+ "trials": 24,
+ "encode_delay_ms": 150,
+ "pending_at_query_time": 24,
+ "found_buffer_on": 1.0,
+ "found_buffer_off": 0.0,
+ "index_lag_ms": {
+  "p50": 151.66032314300537,
+  "p95": 152.1597146987915,
+  "max": 152.16660499572754
+ }
+}

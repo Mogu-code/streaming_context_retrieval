@@ -266,7 +266,10 @@
    "speaker": "alice",
    "content": "Change of plan: default chunking becomes merged adjacent messages instead of one chunk per message, because short replies lose context.",
    "timestamp": "2026-11-09T18:38:00Z",
-   "metadata": {}
+   "metadata": {},
+   "supersedes": [
+    "m17"
+   ]
   },
   {
    "message_id": "m39",
@@ -369,7 +372,10 @@
     "m38",
     "m39"
    ],
-   "note": "decision reversed later (m17 is the superseded decision)"
+   "note": "decision reversed later (m17 is the superseded decision)",
+   "stale_message_ids": [
+    "m17"
+   ]
   },
   {
    "query_id": "q06",

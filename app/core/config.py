@@ -3,6 +3,10 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass, field
 
+from dotenv import load_dotenv
+
+load_dotenv()   # .env is honoured; real environment variables take precedence
+
 
 def _e(name: str, default: str) -> str:
     return os.environ.get(name, default)
@@ -25,6 +29,12 @@ class Settings:
     worker_count: int = field(default_factory=lambda: int(_e("WORKER_COUNT", "2")))
     max_retries: int = field(default_factory=lambda: int(_e("MAX_RETRIES", "3")))
     context_token_budget: int = field(default_factory=lambda: int(_e("CONTEXT_TOKEN_BUDGET", "600")))
+    deadline_ms: int = field(default_factory=lambda: int(_e("DEADLINE_MS", "250")))
+    buffer_max: int = field(default_factory=lambda: int(_e("BUFFER_MAX", "16")))
+    rerank_margin: float = field(default_factory=lambda: float(_e("RERANK_MARGIN", "0.15")))
+    model_context_tokens: int = field(default_factory=lambda: int(_e("MODEL_CONTEXT_TOKENS", "8000")))
+    prompt_reserve_tokens: int = field(default_factory=lambda: int(_e("PROMPT_RESERVE_TOKENS", "2500")))
+    router_threshold: float = field(default_factory=lambda: float(_e("ROUTER_THRESHOLD", "0.8")))
     llm_provider: str = field(default_factory=lambda: _e("LLM_PROVIDER", "extractive"))
     llm_model: str = field(default_factory=lambda: _e("LLM_MODEL", ""))
     llm_api_key: str = field(default_factory=lambda: _e("LLM_API_KEY", ""))

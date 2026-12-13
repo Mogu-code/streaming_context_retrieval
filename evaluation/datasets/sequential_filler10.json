@@ -1,0 +1,241 @@
+{
+ "description": "6 dependent-question chains in one long session, 10 unrelated turns before the questions (STARTER SET: author >=50 chains with two labellers for the paper)",
+ "session_id": "seq10",
+ "messages": [
+  {
+   "message_id": "japan_trip_0",
+   "speaker": "user",
+   "content": "I am planning a trip to Japan for 7 days.",
+   "timestamp": "2026-01-01T09:00:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "japan_trip_1",
+   "speaker": "user",
+   "content": "I prefer places with fewer crowds.",
+   "timestamp": "2026-01-01T09:01:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "japan_trip_2",
+   "speaker": "user",
+   "content": "My budget is about two thousand dollars.",
+   "timestamp": "2026-01-01T09:02:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "allergy_0",
+   "speaker": "user",
+   "content": "I am allergic to peanuts.",
+   "timestamp": "2026-01-01T09:03:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "allergy_1",
+   "speaker": "user",
+   "content": "We are eating at a Thai restaurant tonight.",
+   "timestamp": "2026-01-01T09:04:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "flight_update_0",
+   "speaker": "user",
+   "content": "My flight is on Monday morning.",
+   "timestamp": "2026-01-01T09:05:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "flight_update_1",
+   "speaker": "user",
+   "content": "Actually the airline moved my flight to Wednesday.",
+   "timestamp": "2026-01-01T09:06:00Z",
+   "metadata": {},
+   "supersedes": [
+    "flight_update_0"
+   ]
+  },
+  {
+   "message_id": "multi_hop_birthday_0",
+   "speaker": "user",
+   "content": "Mia's birthday is in March.",
+   "timestamp": "2026-01-01T09:07:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "multi_hop_birthday_1",
+   "speaker": "user",
+   "content": "I ordered a cake for her party.",
+   "timestamp": "2026-01-01T09:08:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "diet_osaka_0",
+   "speaker": "user",
+   "content": "I only eat vegetarian food.",
+   "timestamp": "2026-01-01T09:09:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "diet_osaka_1",
+   "speaker": "user",
+   "content": "I want to try the famous local restaurants in Osaka.",
+   "timestamp": "2026-01-01T09:10:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "meeting_0",
+   "speaker": "user",
+   "content": "The meeting must be on Thursday.",
+   "timestamp": "2026-01-01T09:11:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "meeting_1",
+   "speaker": "user",
+   "content": "Priya cannot attend before noon.",
+   "timestamp": "2026-01-01T09:12:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "meeting_2",
+   "speaker": "user",
+   "content": "The weather has been nice this week.",
+   "timestamp": "2026-01-01T09:13:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "filler_0",
+   "speaker": "user",
+   "content": "Did you see the match yesterday",
+   "timestamp": "2026-01-01T09:14:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "filler_1",
+   "speaker": "user",
+   "content": "The coffee machine at the office is broken again",
+   "timestamp": "2026-01-01T09:15:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "filler_2",
+   "speaker": "user",
+   "content": "I need to water the plants tonight",
+   "timestamp": "2026-01-01T09:16:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "filler_3",
+   "speaker": "user",
+   "content": "Traffic was terrible this morning",
+   "timestamp": "2026-01-01T09:17:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "filler_4",
+   "speaker": "user",
+   "content": "My laptop battery drains very quickly",
+   "timestamp": "2026-01-01T09:18:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "filler_5",
+   "speaker": "user",
+   "content": "We should repaint the living room",
+   "timestamp": "2026-01-01T09:19:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "filler_6",
+   "speaker": "user",
+   "content": "That new series everyone talks about is overrated",
+   "timestamp": "2026-01-01T09:20:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "filler_7",
+   "speaker": "user",
+   "content": "I forgot my umbrella at home",
+   "timestamp": "2026-01-01T09:21:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "filler_8",
+   "speaker": "user",
+   "content": "The gym was crowded after work",
+   "timestamp": "2026-01-01T09:22:00Z",
+   "metadata": {}
+  },
+  {
+   "message_id": "filler_9",
+   "speaker": "user",
+   "content": "Remind me to call the plumber",
+   "timestamp": "2026-01-01T09:23:00Z",
+   "metadata": {}
+  }
+ ],
+ "queries": [
+  {
+   "query_id": "japan_trip",
+   "query": "Can you suggest an itinerary?",
+   "relevant_message_ids": [
+    "japan_trip_0",
+    "japan_trip_1",
+    "japan_trip_2"
+   ],
+   "stale_message_ids": [],
+   "note": "sequential / dependent question"
+  },
+  {
+   "query_id": "allergy",
+   "query": "Is the pad thai safe for me?",
+   "relevant_message_ids": [
+    "allergy_0",
+    "allergy_1"
+   ],
+   "stale_message_ids": [],
+   "note": "sequential / dependent question"
+  },
+  {
+   "query_id": "flight_update",
+   "query": "When is my flight?",
+   "relevant_message_ids": [
+    "flight_update_1"
+   ],
+   "stale_message_ids": [
+    "flight_update_0"
+   ],
+   "note": "sequential / dependent question"
+  },
+  {
+   "query_id": "multi_hop_birthday",
+   "query": "Which month is the cake needed for?",
+   "relevant_message_ids": [
+    "multi_hop_birthday_0",
+    "multi_hop_birthday_1"
+   ],
+   "stale_message_ids": [],
+   "note": "sequential / dependent question"
+  },
+  {
+   "query_id": "diet_osaka",
+   "query": "Recommend a place for dinner.",
+   "relevant_message_ids": [
+    "diet_osaka_0",
+    "diet_osaka_1"
+   ],
+   "stale_message_ids": [],
+   "note": "sequential / dependent question"
+  },
+  {
+   "query_id": "meeting",
+   "query": "Schedule the meeting.",
+   "relevant_message_ids": [
+    "meeting_0",
+    "meeting_1"
+   ],
+   "stale_message_ids": [],
+   "note": "sequential / dependent question"
+  }
+ ]
+}

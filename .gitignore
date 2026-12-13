@@ -5,3 +5,5 @@ __pycache__/
 data/
 .pytest_cache/
 *.sqlite3
+evaluation/datasets/locomo_conv*.json
+locomo10.json

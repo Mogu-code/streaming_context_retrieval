@@ -30,6 +30,12 @@ class QdrantStore:
         with self._lock:
             self.client.upsert(COLLECTION, points=pts, wait=True)
 
+    def delete(self, session_id: str, chunk_ids: list[str]) -> None:
+        if not chunk_ids:
+            return
+        with self._lock:
+            self.client.delete(COLLECTION, points_selector=models.PointIdsList(points=[point_id(session_id, c) for c in chunk_ids]), wait=True)
+
     def search(self, session_id: str, vector, limit: int) -> list[tuple[str, float]]:
         flt = models.Filter(must=[models.FieldCondition(key="session_id", match=models.MatchValue(value=session_id))])
         with self._lock:

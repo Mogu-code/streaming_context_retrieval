@@ -16,5 +16,5 @@ def test_rrf_doc_in_both_lists_beats_single_list_top():
 
 
 def test_fts_query_sanitises():
-    assert fts_query('what "is" (this)?') == '"what" OR "is" OR "this"'
+    assert fts_query('what "is" (this)? Qdrant') == '"qdrant"'
     assert fts_query("!!! ??") == ""

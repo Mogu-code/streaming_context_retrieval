@@ -18,5 +18,6 @@ async def session_status(session_id: str, c: Container = Depends(get_c)):
     c.sessions.require(session_id)
     n = c.sql.status_counts(session_id)
     return SessionStatus(session_id=session_id, message_count=n["received"] + n["processing"] + n["indexed"] + n["failed"],
+                         deleted=n["deleted"], watermark=n["watermark"], head_seq=n["head_seq"],
                          received=n["received"], processing=n["processing"], indexed=n["indexed"], failed=n["failed"],
                          pending_tasks=n["received"] + n["processing"], last_index_lag_ms=n["lag_ms"])

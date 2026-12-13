@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from typing import Any, Literal, Optional
 from pydantic import BaseModel, Field, field_validator
 
-MessageStatus = Literal["received", "processing", "indexed", "failed"]
+MessageStatus = Literal["received", "processing", "indexed", "failed", "deleted"]
 
 
 def _now() -> datetime:
@@ -17,6 +17,8 @@ class MessageIn(BaseModel):
     content: str = Field(..., min_length=1, max_length=20000)
     timestamp: datetime = Field(default_factory=_now)
     metadata: dict[str, Any] = Field(default_factory=dict)
+    supersedes: list[str] = Field(default_factory=list, max_length=50,
+                                  description="IDs of EARLIER messages in this session that this message replaces (explicit validity label).")
 
     @field_validator("content")
     @classmethod
@@ -36,3 +38,4 @@ class MessageOut(BaseModel):
     metadata: dict[str, Any] = {}
     status: MessageStatus
     duplicate: bool = False
+    superseded_by: Optional[str] = None

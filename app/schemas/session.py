@@ -22,5 +22,8 @@ class SessionStatus(BaseModel):
     processing: int
     indexed: int
     failed: int
+    deleted: int = 0
+    watermark: int = 0          # highest seq such that every message <= it is indexed (or deleted)
+    head_seq: int = 0
     pending_tasks: int
     last_index_lag_ms: Optional[float] = None

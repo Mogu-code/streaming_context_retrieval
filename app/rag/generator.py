@@ -6,7 +6,8 @@ from app.rag.aggregator import render_context
 from app.schemas.retrieval import ContextObject
 
 SYSTEM = ("Answer using ONLY the numbered conversation evidence. If later messages change an earlier decision, "
-          "use the latest one and say so. Cite message IDs in brackets. If the evidence is insufficient, say so.")
+          "use the latest one and say so; evidence tagged [SUPERSEDED] has been replaced and must not be presented as current. "
+          "Cite message IDs in brackets. If the evidence is insufficient, say so.")
 
 
 class Generator:
@@ -36,7 +37,7 @@ class Generator:
     def _extractive(query: str, ctx: ContextObject) -> str:
         if not ctx.items:
             return "No relevant evidence found in this session."
-        lines = [f"Evidence for: {query}"] + [f"- [{c.message_id}] {c.speaker}: {c.content}" for c in ctx.items]
+        lines = [f"Evidence for: {query}"] + [f"- [{c.message_id}]{' (SUPERSEDED by ' + c.superseded_by + ')' if c.superseded else ''} {c.speaker}: {c.content}" for c in ctx.items]
         return "\n".join(lines)
 
     def _prompt(self, query: str, ctx: ContextObject) -> str:

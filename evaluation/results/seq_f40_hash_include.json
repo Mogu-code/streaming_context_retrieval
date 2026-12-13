@@ -1,0 +1,76 @@
+{
+ "dataset": "evaluation/datasets/sequential_filler40.json",
+ "k": 3,
+ "chunk_strategy": "message",
+ "embedder": "hash",
+ "scoring": "covered",
+ "validity": "include",
+ "use_buffer": true,
+ "n_messages": 54,
+ "n_queries": 6,
+ "ingest_total_s": 0.029634646000033626,
+ "index_lag_ms": {
+  "count": 54,
+  "p50": 17.398715019226074,
+  "p95": 26.901233196258545,
+  "p99": 27.73869752883911,
+  "mean": 16.6765363128097
+ },
+ "methods": {
+  "recent": {
+   "recall": 0.0,
+   "precision": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "stale": 0.0,
+   "stale_top1": 0.0,
+   "latency_p50_ms": 0.04770999996139835,
+   "latency_p95_ms": 0.29463524998618595,
+   "latency_p99_ms": 0.3562254499797746
+  },
+  "sparse": {
+   "recall": 0.4166666666666667,
+   "precision": 0.2222222222222222,
+   "mrr": 0.5833333333333334,
+   "ndcg": 0.4117285553113055,
+   "stale": 1.0,
+   "stale_top1": 1.0,
+   "latency_p50_ms": 0.3828010000006543,
+   "latency_p95_ms": 0.5261069999988877,
+   "latency_p99_ms": 0.5290181999868082
+  },
+  "dense": {
+   "recall": 0.3333333333333333,
+   "precision": 0.16666666666666666,
+   "mrr": 0.4166666666666667,
+   "ndcg": 0.3095373565170624,
+   "stale": 1.0,
+   "stale_top1": 1.0,
+   "latency_p50_ms": 2.1036050000020623,
+   "latency_p95_ms": 3.419212749989242,
+   "latency_p99_ms": 3.6276089499921227
+  },
+  "hybrid": {
+   "recall": 0.4166666666666667,
+   "precision": 0.2222222222222222,
+   "mrr": 0.47222222222222215,
+   "ndcg": 0.36063295591418393,
+   "stale": 1.0,
+   "stale_top1": 1.0,
+   "latency_p50_ms": 2.5323929999956363,
+   "latency_p95_ms": 55.80375174999119,
+   "latency_p99_ms": 69.77531754999121
+  },
+  "ladder": {
+   "recall": 0.4166666666666667,
+   "precision": 0.2222222222222222,
+   "mrr": 0.47222222222222215,
+   "ndcg": 0.36063295591418393,
+   "stale": 1.0,
+   "stale_top1": 1.0,
+   "latency_p50_ms": 2.4527944999874762,
+   "latency_p95_ms": 2.559001999998145,
+   "latency_p99_ms": 2.560300400000415
+  }
+ }
+}

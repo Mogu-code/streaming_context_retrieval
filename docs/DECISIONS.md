@@ -11,3 +11,10 @@
 | D8 | Cache key includes indexed-message count | Correct invalidation without TTL | Large sessions (count is O(1) per session query today; fine) |
 | D9 | Default LLM provider `extractive` | Demo must not need a key | — |
 | D10 | Providers via raw `httpx`, not SDKs | Fewer dependencies; **OpenAI/Anthropic paths untested** (no key/network) | Before relying on them |
+| D11 | Adopt buffer, watermark, validity labels, tombstones, ladder, router **behind switches**; defer hot tier, INT8 ONNX, partial-query retrieval, trust classes | They fix measured/stated problems and can be ablated; the deferred ones lack evidence of need (or already exist in the literature) | After E5/E9 |
+| D12 | Buffer dense scoring: encode query + buffered turns in ONE encoder call, merge into dense candidates by cosine; keyword overlap enters RRF as a small ranking | Same scoring function as the index = principled merge; no extra round trip | If buffer size grows (cost is batch growth) |
+| D13 | Supersession uses explicit client labels (`supersedes`) | Automatic same-fact detection is a research problem (StaleBench, MemStrata); labels give an upper-bound baseline | When a detector exists |
+| D14 | Cache key includes a per-session version bumped on arrival, index completion, supersession, deletion | Buffer/validity make results depend on pending state, not just indexed count | Multi-process deployment (version is in-memory) |
+| D15 | `method=ladder` is never cached and not used for quality measurement; `hybrid` is | Deadline results are time-dependent | — |
+| D16 | Eval scoring is novelty-aware and defaults to `covered`; always report `strict` too | Overlapping merged chunks double-counted evidence (NDCG>1 bug) | — |
+| D17 | Embedders are process-wide singletons (cached in `make_embedder`) | Avoid reloading bge per app (tests took 83 s); tests that patch `embed` must restore it | — |

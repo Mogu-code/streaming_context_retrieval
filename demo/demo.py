@@ -51,6 +51,13 @@ async def main(base: str):
         print(f'retrieval {r["retrieval_latency_ms"]:.1f} ms | aggregation {r["aggregation_ms"]:.1f} ms | generation {r["generation_ms"]:.1f} ms | end-to-end {r["end_to_end_ms"]:.1f} ms')
         print(r["answer"])
 
+        print("\n== Supersession (explicit labels): 'What is the default chunking strategy now?' (m38 replaced m17)")
+        for v in ("include", "prefer_current", "current_only"):
+            r = (await c.post("/retrieve", json=rq(sid, "What is the default chunking strategy now?", "hybrid", 3, validity=v))).json()
+            print(f'  validity={v:14s} -> {[(x["message_id"] + ("*" if x["superseded"] else "")) for x in r["results"]]}   (* = superseded)')
+        r = (await c.post("/rag/query", json={**rq(sid, "What is the default chunking strategy now?", k=3), "chat_mode": "auto"})).json()
+        print(f'  router chat_mode=auto -> route={r["route"]} ({len(r["context"]["items"])} items, watermark={r["context"]["watermark"]})')
+
         print("\n== Parallel assistants on the same session (concurrent)")
         asks = [("assistant_A", "Which backend framework did we choose?"), ("assistant_B", "How do we combine dense and sparse results?"),
                 ("assistant_C", "What is the default chunking strategy now?")]

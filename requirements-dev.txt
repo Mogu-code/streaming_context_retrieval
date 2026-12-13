@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest>=8
+pytest-asyncio>=0.23    # pytest.ini sets asyncio_mode=auto; without this plugin async tests fail
+# optional, EMBEDDER=bge / RERANKER=cross-encoder:
+# sentence-transformers>=3
+# optional, INT8 ONNX encoder (NOT implemented yet, see HANDOFF):
+# onnxruntime>=1.18

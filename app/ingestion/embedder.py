@@ -66,10 +66,11 @@ class BGEEmbedder:
     def __init__(self, model: str = "BAAI/bge-small-en-v1.5"):
         from sentence_transformers import SentenceTransformer  # optional dependency
         self.model = SentenceTransformer(model)
-        self.dim = self.model.get_sentence_embedding_dimension()
+        getdim = getattr(self.model, "get_embedding_dimension", None) or self.model.get_sentence_embedding_dimension
+        self.dim = getdim()
 
     def embed(self, texts: list[str]) -> np.ndarray:
-        return self.model.encode(texts, normalize_embeddings=True)
+        return self.model.encode(texts, normalize_embeddings=True, show_progress_bar=False)
 
     def embed_query(self, text: str) -> np.ndarray:
         return self.embed([self.QUERY_PREFIX + text])
@@ -79,9 +80,24 @@ def embed_query(embedder, text: str) -> np.ndarray:
     return embedder.embed_query(text)[0] if hasattr(embedder, "embed_query") else embedder.embed([text])[0]
 
 
+def encode_query_and_docs(embedder, query: str, docs: list[str]):
+    """ONE encoder call for the query plus the (few) not-yet-indexed buffered turns: costs batch growth, not an extra round trip."""
+    texts = [getattr(embedder, "QUERY_PREFIX", "") + query, *docs]
+    vecs = embedder.embed(texts)
+    return vecs[0], vecs[1:]
+
+
+_CACHE: dict = {}
+
+
 def make_embedder(kind: str, dim: int):
-    if kind == "bge":
-        return BGEEmbedder()
-    if kind == "hash":
-        return HashEmbedder(dim)
-    raise ValueError(f"unknown EMBEDDER '{kind}' (use 'hash' or 'bge')")
+    """Embedders hold no per-session state; the (slow-to-load) model is created once per process."""
+    key = (kind, dim)
+    if key not in _CACHE:
+        if kind == "bge":
+            _CACHE[key] = BGEEmbedder()
+        elif kind == "hash":
+            _CACHE[key] = HashEmbedder(dim)
+        else:
+            raise ValueError(f"unknown EMBEDDER '{kind}' (use 'hash' or 'bge')")
+    return _CACHE[key]

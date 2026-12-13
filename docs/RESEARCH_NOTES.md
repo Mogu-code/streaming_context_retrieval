@@ -35,3 +35,13 @@
 
 ## Literature-review TODO (before any novelty claim)
 Conversational/long-term memory retrieval; incremental/streaming index updates (vector DB freshness); hybrid retrieval (BM25 + dense) surveys; query rewriting for multi-turn; multi-agent shared memory; latency-aware RAG; speech-RAG. Record each paper: claim, dataset, metric, and what it leaves open.
+
+
+---
+## Update 13 Dec 2026 — literature found during the v7/add-on review (abstract/snippet level; read before citing)
+See `NOVELTY_CHECKLIST.md` for the full table and the claims we must NOT make. Highlights that change the project:
+* **StaleBench (arXiv 2611.19752)** and **MemStrata (arXiv 2606.26511)** already cover retrieval-level staleness metrics (`contamination@k`, stale-fact-error rate) and supersession. Our stale@k and `supersedes` are therefore *baselines/instrumentation*, not contributions.
+* **StaleBench (Zenodo 20697152)** reports that answers stay stale about half the time even with immediate re-indexing, blamed on document position in context — consistent with the "Lost in the Middle" motivation for short, ordered, tagged context (our aggregator orders chronologically and tags superseded evidence; whether that helps is untested).
+* **arXiv 2603.10062** (position paper) names multi-agent memory *consistency* as an unformalised gap — the strongest hook for our watermark/read-your-writes + concurrent-assistant work. Verify by reading whether anything measures it.
+* **Freshness watermarks and source-to-searchable lag p50/p95/p99** are standard industry practice (not novel).
+* Still ⚠️ (not opened by us): RAG (Lewis 2020), MemGPT, LongMemEval, RRF. The teammate reports Lost in the Middle as verified; we did not re-check.

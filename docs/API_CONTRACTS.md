@@ -24,3 +24,12 @@
 ## /rag/query response
 `{answer, provider, context:{items[], source_message_ids[], tokens_used, token_budget, dropped_duplicates, dropped_over_budget}, retrieval_latency_ms, aggregation_ms, generation_ms, end_to_end_ms, note}`
 `provider` is `extractive` (no key; returns evidence, no synthesis) unless `LLM_PROVIDER` + `LLM_API_KEY` are set. Unreachable LLM → falls back to extractive with a `note`.
+
+---
+## v0.2 additions (see CHANGELOG)
+* `MessageIn.supersedes: [message_id]` (earlier messages in the same session; unknown id -> 422). `MessageOut.superseded_by`.
+* `DELETE /sessions/{id}/messages/{message_id}` -> `{status:"deleted", chunks_removed, reindexed_neighbours}`; 404 if unknown.
+* `/retrieve` request: `method` also `ladder`; `use_buffer` (default true); `validity` (default `prefer_current`); `deadline_ms` (ladder).
+* `/retrieve` response: `watermark`, `head_seq`, `pending_unindexed`, `degraded`, `stages`, `latency.buffer_ms`; items: `covered_message_ids`, `in_buffer`, `superseded`, `superseded_by`.
+* `/rag/query`: `chat_mode` retrieve|auto|full; response `route` = retrieval|full_chat; context has `watermark`, `pending_unindexed`, per-item `superseded`.
+* `/sessions/{id}/status`: `watermark`, `head_seq`, `deleted`.

@@ -1,0 +1,54 @@
+{
+ "dataset": "C:\\Users\\MOKSHDAA\\Desktop\\github\\streaming-context-retrieval\\evaluation\\datasets\\synthetic_smoke.json",
+ "k": 3,
+ "chunk_strategy": "message",
+ "embedder": "bge",
+ "n_messages": 46,
+ "n_queries": 8,
+ "ingest_total_s": 0.6524442000081763,
+ "index_lag_ms": {
+  "count": 46,
+  "p50": 339.0765190124512,
+  "p95": 615.7641410827637,
+  "p99": 642.5397634506226,
+  "mean": 342.98895752948266
+ },
+ "methods": {
+  "recent": {
+   "recall": 0.0,
+   "precision": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "latency_p50_ms": 0.10174995986744761,
+   "latency_p95_ms": 0.1430699834600091,
+   "latency_p99_ms": 0.26043098943773646
+  },
+  "sparse": {
+   "recall": 0.625,
+   "precision": 0.41666666666666663,
+   "mrr": 0.8125,
+   "ndcg": 0.6532867981913646,
+   "latency_p50_ms": 1.0258500115014613,
+   "latency_p95_ms": 1.1495099635794759,
+   "latency_p99_ms": 1.3536929915426297
+  },
+  "dense": {
+   "recall": 0.75,
+   "precision": 0.5,
+   "mrr": 0.9375,
+   "ndcg": 0.768251896834888,
+   "latency_p50_ms": 22.96360000036657,
+   "latency_p95_ms": 28.17671998636797,
+   "latency_p99_ms": 29.3363959871931
+  },
+  "hybrid": {
+   "recall": 0.6875,
+   "precision": 0.4583333333333333,
+   "mrr": 0.875,
+   "ndcg": 0.7016433990956823,
+   "latency_p50_ms": 20.23364999331534,
+   "latency_p95_ms": 26.609430005191825,
+   "latency_p99_ms": 27.11767802364193
+  }
+ }
+}

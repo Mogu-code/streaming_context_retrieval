@@ -54,19 +54,23 @@ def test_merged_chunking_and_long_message_split(tmp_path):
 def test_failed_indexing_keeps_message_and_retries(tmp_path):
     s = make_settings(tmp_path, max_retries=2)
     app = create_app(s)
-    with TestClient(app) as c:
-        calls = {"n": 0}
-        orig = app.state.c.worker.p.emb.embed
-        def flaky(texts):
-            calls["n"] += 1
-            if calls["n"] == 1:
-                raise RuntimeError("boom")
-            return orig(texts)
-        app.state.c.worker.p.emb.embed = flaky
-        c.post("/sessions", json={"session_id": "s"})
-        r = c.post("/sessions/s/messages?wait=true", json={"message_id": "a", "speaker": "u", "content": "hello retry"})
-        assert r.json()["status"] == "indexed" and calls["n"] == 2
-        app.state.c.worker.p.emb.embed = lambda t: (_ for _ in ()).throw(RuntimeError("always"))
-        r = c.post("/sessions/s/messages?wait=true", json={"message_id": "b", "speaker": "u", "content": "will fail"})
-        assert r.json()["status"] == "failed"
-        assert app.state.c.sql.get_message("s", "b")["content"] == "will fail"   # raw message never lost
+    emb = app.state.c.worker.p.emb          # embedders are process-wide singletons: always restore
+    orig = emb.embed
+    try:
+        with TestClient(app) as c:
+            calls = {"n": 0}
+            def flaky(texts):
+                calls["n"] += 1
+                if calls["n"] == 1:
+                    raise RuntimeError("boom")
+                return orig(texts)
+            emb.embed = flaky
+            c.post("/sessions", json={"session_id": "s"})
+            r = c.post("/sessions/s/messages?wait=true", json={"message_id": "a", "speaker": "u", "content": "hello retry"})
+            assert r.json()["status"] == "indexed" and calls["n"] == 2
+            emb.embed = lambda t: (_ for _ in ()).throw(RuntimeError("always"))
+            r = c.post("/sessions/s/messages?wait=true", json={"message_id": "b", "speaker": "u", "content": "will fail"})
+            assert r.json()["status"] == "failed"
+            assert app.state.c.sql.get_message("s", "b")["content"] == "will fail"   # raw message never lost
+    finally:
+        emb.embed = orig

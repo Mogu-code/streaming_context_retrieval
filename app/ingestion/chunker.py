@@ -30,10 +30,12 @@ def _split(text: str, max_chars: int) -> list[str]:
 def chunk_message(msg: dict, previous: list[dict], strategy: str, max_chars: int, window: int) -> list[dict]:
     mid, seq = msg["message_id"], msg["seq"]
     if strategy == "message":
-        return [{"chunk_id": f"{mid}#{i}", "message_id": mid, "seq": seq, "content": part}
+        return [{"chunk_id": f"{mid}#{i}", "message_id": mid, "seq": seq, "content": part, "covered_message_ids": [mid]}
                 for i, part in enumerate(_split(msg["content"], max_chars))]
     if strategy == "merged":
         ctx = previous[-(window - 1):] if window > 1 else []
         text = " ".join(f'{m["speaker"]}: {m["content"]}' for m in [*ctx, msg])
-        return [{"chunk_id": f"{mid}#m{window}", "message_id": mid, "seq": seq, "content": text[: max_chars * window]}]
+        covered = [m["message_id"] for m in [*ctx, msg]]
+        return [{"chunk_id": f"{mid}#m{window}", "message_id": mid, "seq": seq, "content": text[: max_chars * window],
+                 "covered_message_ids": covered}]
     raise ValueError(f"unknown chunk strategy '{strategy}'")

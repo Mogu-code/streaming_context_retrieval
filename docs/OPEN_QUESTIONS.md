@@ -12,3 +12,13 @@
 | 9 | Does Samsung supply hardware or datasets? | CPU baseline, optional GPU |
 | 10 | Data retention, privacy, anonymisation rules? | Synthetic data only; no retention policy implemented |
 | 11 | Is LLM generation in scope for the final evaluation or retrieval only? | Both supported separately |
+
+## Added in v0.2 (decisions needed from mentors / team)
+| # | Question | Current default |
+|---|---|---|
+| 12 | Is an **empirical systems study** (freshness, staleness, concurrency, ablations) an acceptable novelty level, given that most single ideas exist in the literature? | Assumed yes; see NOVELTY_CHECKLIST |
+| 13 | Where do supersession labels come from in real data: explicit user/assistant signal, an LLM, or a rule? | Explicit client labels |
+| 14 | Should the router be part of the evaluated system or an ablation only? | Ablation; default `chat_mode=retrieve` |
+| 15 | Is deletion/tombstoning required (privacy)? | Implemented |
+| 16 | Answer-level evaluation (LLM judge) in scope, or retrieval-level only? | Retrieval-level only |
+| 17 | Target concurrency (assistants, sessions, turns/s) for the scalability claim? | Not defined |

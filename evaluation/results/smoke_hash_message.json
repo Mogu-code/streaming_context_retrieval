@@ -1,0 +1,76 @@
+{
+ "dataset": "/home/claude/streaming-context-retrieval/evaluation/datasets/synthetic_smoke.json",
+ "k": 3,
+ "chunk_strategy": "message",
+ "embedder": "hash",
+ "scoring": "covered",
+ "validity": "prefer_current",
+ "use_buffer": true,
+ "n_messages": 46,
+ "n_queries": 8,
+ "ingest_total_s": 0.02899853600001734,
+ "index_lag_ms": {
+  "count": 46,
+  "p50": 15.843868255615234,
+  "p95": 26.18330717086792,
+  "p99": 27.23079919815063,
+  "mean": 15.73689087577488
+ },
+ "methods": {
+  "recent": {
+   "recall": 0.0,
+   "precision": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "stale": 0.0,
+   "stale_top1": 0.0,
+   "latency_p50_ms": 0.05267099999173297,
+   "latency_p95_ms": 0.08839235001687479,
+   "latency_p99_ms": 0.09716050005636134
+  },
+  "sparse": {
+   "recall": 0.75,
+   "precision": 0.5,
+   "mrr": 0.875,
+   "ndcg": 0.7399650986435234,
+   "stale": 0.0,
+   "stale_top1": 0.0,
+   "latency_p50_ms": 0.30797200003007674,
+   "latency_p95_ms": 0.36355794995870383,
+   "latency_p99_ms": 0.4285457199625852
+  },
+  "dense": {
+   "recall": 0.75,
+   "precision": 0.5,
+   "mrr": 0.875,
+   "ndcg": 0.75,
+   "stale": 0.0,
+   "stale_top1": 0.0,
+   "latency_p50_ms": 1.4914825000573728,
+   "latency_p95_ms": 2.1827600999131382,
+   "latency_p99_ms": 38.70850151992156
+  },
+  "hybrid": {
+   "recall": 0.75,
+   "precision": 0.5,
+   "mrr": 0.875,
+   "ndcg": 0.75,
+   "stale": 0.0,
+   "stale_top1": 0.0,
+   "latency_p50_ms": 1.6596379999782584,
+   "latency_p95_ms": 1.9167551499378985,
+   "latency_p99_ms": 1.9378871099888784
+  },
+  "ladder": {
+   "recall": 0.75,
+   "precision": 0.5,
+   "mrr": 0.875,
+   "ndcg": 0.75,
+   "stale": 0.0,
+   "stale_top1": 0.0,
+   "latency_p50_ms": 1.7101634999789894,
+   "latency_p95_ms": 2.2083855999767366,
+   "latency_p99_ms": 2.2457448400064095
+  }
+ }
+}

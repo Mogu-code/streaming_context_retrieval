@@ -3,7 +3,8 @@ from datetime import datetime
 from typing import Any, Literal, Optional
 from pydantic import BaseModel, Field
 
-Method = Literal["hybrid", "dense", "sparse", "recent"]
+Method = Literal["hybrid", "dense", "sparse", "recent", "ladder"]
+Validity = Literal["include", "prefer_current", "current_only"]
 
 
 class RetrievalRequest(BaseModel):
@@ -16,6 +17,9 @@ class RetrievalRequest(BaseModel):
     filters: dict[str, Any] = Field(default_factory=dict, description="Supported: speaker (str), before / after (ISO timestamp)")
     contextualize: bool = False
     use_cache: bool = True
+    use_buffer: bool = Field(True, description="Also search messages that are persisted but not yet indexed (read-your-writes).")
+    validity: Validity = Field("prefer_current", description="include: ignore supersession; prefer_current: demote superseded; current_only: drop superseded.")
+    deadline_ms: Optional[int] = Field(None, ge=1, le=60000, description="ladder only: total retrieval budget (default DEADLINE_MS).")
 
 
 class RetrievedItem(BaseModel):
@@ -27,7 +31,11 @@ class RetrievedItem(BaseModel):
     timestamp: datetime
     content: str
     score: float
-    sources: list[str] = []          # which retrievers surfaced it (dense/sparse/recent)
+    sources: list[str] = []          # which retrievers surfaced it (dense/sparse/buffer/recent)
+    covered_message_ids: list[str] = []   # messages whose text is inside this chunk (merged chunking covers several)
+    in_buffer: bool = False          # came from the not-yet-indexed buffer
+    superseded: bool = False         # the anchor message has been replaced by a later one
+    superseded_by: Optional[str] = None
 
 
 class LatencyBreakdown(BaseModel):
@@ -36,6 +44,7 @@ class LatencyBreakdown(BaseModel):
     embed_ms: float = 0.0
     dense_ms: float = 0.0
     sparse_ms: float = 0.0
+    buffer_ms: float = 0.0
     fusion_ms: float = 0.0
     rerank_ms: float = 0.0
 
@@ -48,11 +57,18 @@ class RetrievalResponse(BaseModel):
     effective_query: str
     cache_hit: bool
     latency: LatencyBreakdown
+    watermark: int = 0               # every message with seq <= watermark is indexed
+    head_seq: int = 0
+    pending_unindexed: int = 0
+    degraded: bool = False           # ladder: a stage missed the deadline, earlier-stage result returned
+    stages: list[str] = []
     results: list[RetrievedItem]
 
 
 class ContextItem(BaseModel):
     message_id: str
+    superseded: bool = False
+    superseded_by: Optional[str] = None
     seq: int
     speaker: str
     timestamp: datetime
@@ -68,10 +84,12 @@ class ContextObject(BaseModel):
     dropped_over_budget: int
     items: list[ContextItem]          # chronological order
     source_message_ids: list[str]
+    watermark: int = 0
+    pending_unindexed: int = 0
 
 
 class RagRequest(RetrievalRequest):
-    pass
+    chat_mode: Literal["retrieve", "auto", "full"] = Field("retrieve", description="auto = router: send the whole live chat if it fits the prompt budget, else retrieve.")
 
 
 class RagResponse(BaseModel):
@@ -85,4 +103,5 @@ class RagResponse(BaseModel):
     aggregation_ms: float
     generation_ms: float
     end_to_end_ms: float
+    route: str = "retrieval"
     note: Optional[str] = None
