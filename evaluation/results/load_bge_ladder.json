@@ -1,0 +1,26 @@
+{
+ "method": "ladder",
+ "rps_offered": 5.0,
+ "seconds": 20.0,
+ "requests": 100,
+ "achieved_rps": 5.043914717402774,
+ "sessions": 2,
+ "assistants": 3,
+ "write_rps": 2.0,
+ "errors": 0,
+ "mismatched_ids_or_sessions": 0,
+ "degraded": 0,
+ "latency_ms": {
+  "p50": 32.31644997140393,
+  "p95": 46.31459497613832,
+  "p99": 54.574983026832356,
+  "max": 56.701799971051514
+ },
+ "index_lag_ms": {
+  "count": 132,
+  "p50": 494.3584203720093,
+  "p95": 1080.94025850296,
+  "p99": 1129.20490026474,
+  "mean": 482.117008079182
+ }
+}

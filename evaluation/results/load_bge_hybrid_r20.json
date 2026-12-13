@@ -1,0 +1,26 @@
+{
+ "method": "hybrid",
+ "rps_offered": 20.0,
+ "seconds": 30.0,
+ "requests": 600,
+ "achieved_rps": 20.001633666709065,
+ "sessions": 2,
+ "assistants": 3,
+ "write_rps": 2.0,
+ "errors": 0,
+ "mismatched_ids_or_sessions": 0,
+ "degraded": 0,
+ "latency_ms": {
+  "p50": 34.9306000280194,
+  "p95": 57.804605027195045,
+  "p99": 72.3313389858231,
+  "max": 131.00340007804334
+ },
+ "index_lag_ms": {
+  "count": 152,
+  "p50": 355.8187484741211,
+  "p95": 1189.9313569068906,
+  "p99": 1260.7813739776611,
+  "mean": 447.1999234274814
+ }
+}
