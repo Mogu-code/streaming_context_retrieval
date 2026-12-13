@@ -1,0 +1,66 @@
+{
+ "dataset": "evaluation/datasets/locomo_conv1.json",
+ "k": 5,
+ "chunk_strategy": "merged",
+ "embedder": "bge",
+ "scoring": "covered",
+ "validity": "prefer_current",
+ "use_buffer": true,
+ "n_messages": 369,
+ "n_queries": 81,
+ "ingest_total_s": 9.1273054999765,
+ "index_lag_ms": {
+  "count": 369,
+  "p50": 4914.867162704468,
+  "p95": 8677.307081222534,
+  "p99": 9027.81039237976,
+  "mean": 4714.839643256128
+ },
+ "methods": {
+  "recent": {
+   "recall": 0.0,
+   "precision": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "latency_p50_ms": 0.2711999695748091,
+   "latency_p95_ms": 0.3012899658642709,
+   "latency_p99_ms": 0.3063900046981871
+  },
+  "sparse": {
+   "recall": 0.7407407407407407,
+   "precision": 0.1580246913580247,
+   "mrr": 0.6335390946502057,
+   "ndcg": 0.6413994074068441,
+   "latency_p50_ms": 2.5118000339716673,
+   "latency_p95_ms": 3.5519099328666925,
+   "latency_p99_ms": 4.301408014725891
+  },
+  "dense": {
+   "recall": 0.6674897119341563,
+   "precision": 0.14567901234567898,
+   "mrr": 0.5137860082304526,
+   "ndcg": 0.5241685338430331,
+   "latency_p50_ms": 24.53830000013113,
+   "latency_p95_ms": 43.57998997438698,
+   "latency_p99_ms": 72.95847605913872
+  },
+  "hybrid": {
+   "recall": 0.7806584362139917,
+   "precision": 0.1728395061728395,
+   "mrr": 0.6907407407407408,
+   "ndcg": 0.686615600923897,
+   "latency_p50_ms": 30.113999964669347,
+   "latency_p95_ms": 50.779560080263686,
+   "latency_p99_ms": 70.23489996790883
+  },
+  "ladder": {
+   "recall": 0.7806584362139917,
+   "precision": 0.1728395061728395,
+   "mrr": 0.6907407407407408,
+   "ndcg": 0.686615600923897,
+   "latency_p50_ms": 29.91649997420609,
+   "latency_p95_ms": 49.762029910925754,
+   "latency_p99_ms": 128.68648804491386
+  }
+ }
+}
