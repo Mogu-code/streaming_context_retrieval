@@ -1,0 +1,16 @@
+{
+ "embedder": "bge",
+ "mode": "paraphrase",
+ "method": "hybrid",
+ "k": 3,
+ "trials": 30,
+ "encode_delay_ms": 150,
+ "pending_at_query_time": 30,
+ "found_buffer_on": 0.7333333333333333,
+ "found_buffer_off": 0.0,
+ "index_lag_ms": {
+  "p50": 169.2754030227661,
+  "p95": 174.07792806625366,
+  "max": 175.2157211303711
+ }
+}
