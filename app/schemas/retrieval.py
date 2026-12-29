@@ -37,6 +37,7 @@ class RetrievedItem(BaseModel):
     in_buffer: bool = False          # came from the not-yet-indexed buffer
     superseded: bool = False         # the anchor message has been replaced by a later one
     superseded_by: Optional[str] = None
+    contains_superseded: bool = False
 
 
 class LatencyBreakdown(BaseModel):

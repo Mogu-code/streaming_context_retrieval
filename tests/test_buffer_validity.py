@@ -121,3 +121,63 @@ def test_router_full_chat_vs_retrieval(tmp_path):
     with TestClient(create_app(s)) as c:
         seed(c)
         assert c.post("/rag/query", json=body("s")).json()["route"] == "retrieval"
+
+def test_current_only_excludes_merged_chunk_containing_superseded_message(tmp_path):
+    s = make_settings(
+        tmp_path,
+        chunk_strategy="merged",
+        chunk_merge_window=3,
+    )
+
+    with TestClient(create_app(s)) as c:
+        c.post("/sessions", json={"session_id": "flight"})
+
+        c.post(
+            "/sessions/flight/messages?wait=true",
+            json={
+                "message_id": "flight_old",
+                "speaker": "u",
+                "content": "My flight is on Monday morning.",
+            },
+        )
+
+        c.post(
+            "/sessions/flight/messages?wait=true",
+            json={
+                "message_id": "flight_new",
+                "speaker": "u",
+                "supersedes": ["flight_old"],
+                "content": "Actually, my flight was moved to Wednesday.",
+            },
+        )
+
+        # The newer message anchors a merged chunk containing both messages.
+        sql = c.app.state.c.sql
+        chunk = sql.get_chunks("flight", ["flight_new#m3"])
+
+        assert "flight_new#m3" in chunk
+        assert chunk["flight_new#m3"]["message_id"] == "flight_new"
+        assert chunk["flight_new#m3"]["contains_superseded"] is True
+
+        # The older message's own chunk is superseded too.
+        assert chunk["flight_new#m3"]["superseded_by"] is None
+
+        # current_only must exclude the merged chunk despite its current anchor.
+        response = c.post(
+            "/retrieve",
+            json=R(
+                "flight",
+                "When is my flight?",
+                validity="current_only",
+                use_cache=False,
+            ),
+        )
+
+        assert response.status_code == 200
+
+        results = response.json()["results"]
+
+        assert all(
+            item["message_id"] != "flight_new"
+            for item in results
+        )

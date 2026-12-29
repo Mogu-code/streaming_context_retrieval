@@ -46,10 +46,22 @@ class Retriever:
     # ------------------------------------------------------------------ helpers
     @staticmethod
     def _item(cid, score, src, ch, in_buffer=False) -> RetrievedItem:
-        return RetrievedItem(rank=0, message_id=ch["message_id"], chunk_id=cid, seq=ch["seq"], speaker=ch["speaker"],
-                             timestamp=to_dt(ch["ts"]), content=ch["content"], score=float(score), sources=src,
-                             covered_message_ids=ch.get("covered") or [ch["message_id"]], in_buffer=in_buffer,
-                             superseded=bool(ch.get("superseded_by")), superseded_by=ch.get("superseded_by"))
+        return RetrievedItem(
+    rank=0,
+    message_id=ch["message_id"],
+    chunk_id=cid,
+    seq=ch["seq"],
+    speaker=ch["speaker"],
+    timestamp=to_dt(ch["ts"]),
+    content=ch["content"],
+    score=float(score),
+    sources=src,
+    covered_message_ids=ch.get("covered") or [ch["message_id"]],
+    in_buffer=in_buffer,
+    superseded=bool(ch.get("superseded_by")),
+    superseded_by=ch.get("superseded_by"),
+    contains_superseded=bool(ch.get("contains_superseded", False)),
+)
 
     def _obs(self, method: str, ms: float, hit: bool, degraded: bool = False, shed: bool = False) -> None:
         if self.metrics:
@@ -66,7 +78,7 @@ class Retriever:
         if mode == "include":
             return items
         if mode == "current_only":
-            return [i for i in items if not i.superseded]
+            return [i for i in items if not i.superseded and not i.contains_superseded]
         return [i for i in items if not i.superseded] + [i for i in items if i.superseded]   # prefer_current: stable demotion
 
     def _run(self, fn, *args):
