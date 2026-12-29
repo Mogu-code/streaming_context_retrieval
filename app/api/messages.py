@@ -33,7 +33,7 @@ _FIELDS = ("message_id", "session_id", "seq", "speaker", "content", "timestamp",
 @router.post("/sessions/{session_id}/messages", response_model=MessageOut, status_code=202)
 async def post_message(session_id: str, body: MessageIn, wait: bool = Query(False, description="Block until searchable"),
                        c: Container = Depends(get_c)):
-    row, dup = ingest(c, session_id, body)
+    row, dup = await asyncio.to_thread(ingest, c, session_id, body)        # SQLite off the event loop
     if wait:
         await c.worker.wait_for(session_id, row["message_id"])
         row = c.sql.get_message(session_id, row["message_id"])

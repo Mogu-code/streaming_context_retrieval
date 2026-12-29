@@ -20,6 +20,11 @@ class MessageIn(BaseModel):
     supersedes: list[str] = Field(default_factory=list, max_length=50,
                                   description="IDs of EARLIER messages in this session that this message replaces (explicit validity label).")
 
+    @field_validator("timestamp")
+    @classmethod
+    def _utc(cls, v: datetime) -> datetime:
+        return v.replace(tzinfo=timezone.utc) if v.tzinfo is None else v.astimezone(timezone.utc)
+
     @field_validator("content")
     @classmethod
     def _not_blank(cls, v: str) -> str:

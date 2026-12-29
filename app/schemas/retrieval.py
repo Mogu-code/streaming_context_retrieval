@@ -19,7 +19,8 @@ class RetrievalRequest(BaseModel):
     use_cache: bool = True
     use_buffer: bool = Field(True, description="Also search messages that are persisted but not yet indexed (read-your-writes).")
     validity: Validity = Field("prefer_current", description="include: ignore supersession; prefer_current: demote superseded; current_only: drop superseded.")
-    deadline_ms: Optional[int] = Field(None, ge=1, le=60000, description="ladder only: total retrieval budget (default DEADLINE_MS).")
+    deadline_ms: Optional[int] = Field(None, ge=1, le=60000, description="ladder only: total retrieval budget, counted from request ARRIVAL (default DEADLINE_MS).")
+    rrf_weights: Optional[dict[str, float]] = Field(None, description="Per-request fusion weights, keys dense|sparse|buffer (default: settings; 1.0 = plain RRF).")
 
 
 class RetrievedItem(BaseModel):
@@ -47,6 +48,8 @@ class LatencyBreakdown(BaseModel):
     buffer_ms: float = 0.0
     fusion_ms: float = 0.0
     rerank_ms: float = 0.0
+    queue_wait_ms: float = 0.0       # request arrival -> retrieval start (charged against the deadline)
+    encoded_texts: int = 0           # texts actually sent to the encoder (0 = vector cache fully warm)
 
 
 class RetrievalResponse(BaseModel):
@@ -60,7 +63,8 @@ class RetrievalResponse(BaseModel):
     watermark: int = 0               # every message with seq <= watermark is indexed
     head_seq: int = 0
     pending_unindexed: int = 0
-    degraded: bool = False           # ladder: a stage missed the deadline, earlier-stage result returned
+    degraded: bool = False           # a stage missed the deadline or was shed; the best earlier result is returned
+    shed_reason: Optional[str] = None  # encoder_saturated | queue_wait_exceeded | expired_in_queue
     stages: list[str] = []
     results: list[RetrievedItem]
 

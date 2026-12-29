@@ -8,17 +8,18 @@ log = logging.getLogger(__name__)
 
 
 class IndexingWorker:
-    def __init__(self, processor, sqlite, workers: int = 2, max_retries: int = 3, on_event=None):
+    def __init__(self, processor, sqlite, workers: int = 2, max_retries: int = 3, on_event=None, retry_failed_on_start: bool = False):
         self.p, self.sql, self.n, self.max_retries = processor, sqlite, workers, max_retries
         self.queue: asyncio.Queue = asyncio.Queue()
         self.tasks: list[asyncio.Task] = []
         self.waiters: dict[tuple[str, str], list[asyncio.Future]] = {}
         self.on_event = on_event          # callback(event_name, **fields) for metrics
         self.pending = 0
+        self.retry_failed_on_start = retry_failed_on_start
 
     async def start(self) -> None:
         self.tasks = [asyncio.create_task(self._run(i)) for i in range(self.n)]
-        for m in self.sql.unfinished():   # resume work interrupted by a crash/restart
+        for m in self.sql.unfinished(include_failed=self.retry_failed_on_start):   # resume work interrupted by a crash/restart
             self.enqueue(m["session_id"], m["message_id"])
 
     async def stop(self) -> None:
@@ -33,7 +34,7 @@ class IndexingWorker:
     def wait_for(self, session_id: str, message_id: str) -> asyncio.Future:
         fut = asyncio.get_running_loop().create_future()
         m = self.sql.get_message(session_id, message_id)
-        if m and m["status"] in ("indexed", "failed"):
+        if m and m["status"] in ("indexed", "failed", "deleted"):
             fut.set_result(m["status"])
         else:
             self.waiters.setdefault((session_id, message_id), []).append(fut)
@@ -60,8 +61,8 @@ class IndexingWorker:
                 log.warning("indexing %s/%s failed (attempt %d): %s", sid, mid, attempt + 1, e)
                 if attempt + 1 < self.max_retries:
                     self.sql.set_status(sid, mid, "received", error=str(e))
-                    await asyncio.sleep(0.05 * 2 ** attempt)
-                    self.queue.put_nowait((sid, mid, attempt + 1))
+                    # non-blocking backoff: the worker is free to take other messages meanwhile (v0.2 slept inside the worker)
+                    asyncio.get_running_loop().call_later(0.05 * 2 ** attempt, self.queue.put_nowait, (sid, mid, attempt + 1))
                 else:
                     self.sql.set_status(sid, mid, "failed", error=str(e))
                     self.pending -= 1

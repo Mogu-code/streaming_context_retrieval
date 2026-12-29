@@ -103,7 +103,8 @@ def test_ladder_degrades_to_sparse_when_encoder_misses_deadline(client):
         hyb = client.post("/retrieve", json=R("s", "Which backend do we use?", "hybrid")).json()
         assert [x["message_id"] for x in full["results"]] == [x["message_id"] for x in hyb["results"]]
         emb.embed = lambda t: (time.sleep(0.4), orig(t))[1]
-        slow = client.post("/retrieve", json=R("s", "Which backend do we use?", "ladder", deadline_ms=60)).json()
+        # a query NOT seen before: the vector cache would (correctly) skip the slow encoder for a repeated one
+        slow = client.post("/retrieve", json=R("s", "Remind me which backend we picked", "ladder", deadline_ms=60)).json()
         assert slow["degraded"] is True and "T1" not in slow["stages"] and slow["results"]
         assert slow["latency"]["total_ms"] < 300                # returned long before the 400 ms encoder finished
     finally:

@@ -14,6 +14,9 @@ class Generator:
     def __init__(self, settings):
         self.s = settings
 
+    async def aclose(self) -> None:      # (a client is created per request today; hook kept for a pooled client)
+        return None
+
     @property
     def provider(self) -> str:
         p = self.s.llm_provider

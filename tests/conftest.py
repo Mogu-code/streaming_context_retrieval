@@ -1,5 +1,6 @@
 import json
 import pathlib
+import uuid
 import pytest
 from fastapi.testclient import TestClient
 
@@ -11,7 +12,8 @@ SAMPLE = pathlib.Path(__file__).parent.parent / "demo" / "sample_conversation.js
 
 def make_settings(tmp_path, **kw) -> Settings:
     s = Settings()
-    s.qdrant_path, s.sqlite_path, s.data_dir = ":memory:", ":memory:", str(tmp_path)
+    # file-backed SQLite so the real reader/writer-connection split is exercised (":memory:" is a single-connection fallback)
+    s.qdrant_path, s.sqlite_path, s.data_dir = ":memory:", str(tmp_path / f"t_{uuid.uuid4().hex[:8]}.sqlite3"), str(tmp_path)
     for k, v in kw.items():
         setattr(s, k, v)
     return s

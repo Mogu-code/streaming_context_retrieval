@@ -1,7 +1,7 @@
 import asyncio
 import time
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException, Request
 
 from app.core.container import Container, get_c
 from app.rag.aggregator import est_tokens, full_chat_context
@@ -11,7 +11,7 @@ router = APIRouter(tags=["rag"])
 
 
 @router.post("/rag/query", response_model=RagResponse)
-async def rag_query(req: RagRequest, c: Container = Depends(get_c)):
+async def rag_query(req: RagRequest, request: Request, c: Container = Depends(get_c)):
     """[router] -> retrieve -> aggregate -> generate. Each stage is timed separately; end-to-end is also reported.
 
     chat_mode=auto: if the whole live chat fits the prompt budget (model window - reserve, x router_threshold) it is sent
@@ -22,8 +22,8 @@ async def rag_query(req: RagRequest, c: Container = Depends(get_c)):
     avail = int((s.model_context_tokens - s.prompt_reserve_tokens) * s.router_threshold)
     msgs = await asyncio.to_thread(c.sql.all_messages, req.session_id)
     chat_tokens = sum(est_tokens(m["content"]) + 8 for m in msgs)
-    wm, _ = c.sql.watermark(req.session_id)
-    pend = c.sql.pending_messages(req.session_id, 0)[1]
+    wm, _ = await asyncio.to_thread(c.sql.watermark, req.session_id)
+    pend = (await asyncio.to_thread(c.sql.pending_messages, req.session_id, 0))[1]
     use_full = req.chat_mode == "full" or (req.chat_mode == "auto" and chat_tokens <= avail)
     if use_full:
         retr_ms = 0.0
@@ -31,7 +31,10 @@ async def rag_query(req: RagRequest, c: Container = Depends(get_c)):
         ctx = full_chat_context(req.query, msgs, avail, wm, pend)
         route = "full_chat"
     else:
-        r = await c.retriever.retrieve(req)
+        try:
+            r = await c.retriever.retrieve(req, request.scope.get("state", {}).get("t_arrival"))
+        except ValueError as e:
+            raise HTTPException(422, str(e))
         retr_ms = r.latency.total_ms
         t1 = time.perf_counter()
         ctx = await asyncio.to_thread(c.aggregator.aggregate, req.query, r.results, None, r.watermark, r.pending_unindexed)

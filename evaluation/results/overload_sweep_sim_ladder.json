@@ -1,0 +1,895 @@
+[
+ {
+  "embedder": "sim",
+  "sim_ms": 25.0,
+  "sim_cores": 1,
+  "policy": "off",
+  "method": "ladder",
+  "rps_offered": 25.0,
+  "seconds": 8.0,
+  "requests": 200,
+  "wall_s": 7.99,
+  "http_status": {
+   "200": 200
+  },
+  "served": 200,
+  "served_rps": 25.0,
+  "degraded": 0,
+  "shed_or_degrade_reasons": {},
+  "mismatched_ids_or_sessions": 0,
+  "latency_all_ms": {
+   "p50": 35.37369500003251,
+   "p95": 77.77552609999816,
+   "p99": 83.14362071003245,
+   "max": 104.52889600003346
+  },
+  "latency_served_ms": {
+   "p50": 35.37369500003251,
+   "p95": 77.77552609999816,
+   "p99": 83.14362071003245
+  },
+  "samples": 200,
+  "p99_reliable": false,
+  "encoder": {
+   "admitted": 0,
+   "shed": 0,
+   "expired": 0,
+   "served": 248,
+   "workers": 1,
+   "queue_max": 64,
+   "policy": "off",
+   "ewma_encode_ms": 25.07,
+   "max_wait_ms": 200.0
+  },
+  "vector_cache": {
+   "hits": 40,
+   "misses": 248
+  },
+  "write_rps": 3.0,
+  "writes_in_window": 24,
+  "freshness_under_load": {
+   "n_writes": 24,
+   "index_lag_ms": {
+    "p50": 27.923583984375,
+    "p95": 40.21797180175781,
+    "p99": 40.51311731338501
+   },
+   "probe_delay_ms": 0,
+   "found_with_buffer": 1.0,
+   "found_without_buffer": 1.0,
+   "n_probes": 24
+  },
+  "goodput_rps": 25.0
+ },
+ {
+  "embedder": "sim",
+  "sim_ms": 25.0,
+  "sim_cores": 1,
+  "policy": "off",
+  "method": "ladder",
+  "rps_offered": 30.0,
+  "seconds": 8.0,
+  "requests": 240,
+  "wall_s": 8.0,
+  "http_status": {
+   "200": 240
+  },
+  "served": 240,
+  "served_rps": 30.0,
+  "degraded": 0,
+  "shed_or_degrade_reasons": {},
+  "mismatched_ids_or_sessions": 0,
+  "latency_all_ms": {
+   "p50": 61.06985433331147,
+   "p95": 116.57342448328905,
+   "p99": 147.2461496466274,
+   "max": 180.63063533327295
+  },
+  "latency_served_ms": {
+   "p50": 61.06985433331147,
+   "p95": 116.57342448328905,
+   "p99": 147.2461496466274
+  },
+  "samples": 240,
+  "p99_reliable": false,
+  "encoder": {
+   "admitted": 0,
+   "shed": 0,
+   "expired": 0,
+   "served": 288,
+   "workers": 1,
+   "queue_max": 64,
+   "policy": "off",
+   "ewma_encode_ms": 24.81,
+   "max_wait_ms": 200.0
+  },
+  "vector_cache": {
+   "hits": 37,
+   "misses": 288
+  },
+  "write_rps": 3.0,
+  "writes_in_window": 24,
+  "freshness_under_load": {
+   "n_writes": 24,
+   "index_lag_ms": {
+    "p50": 27.298450469970703,
+    "p95": 42.23960638046264,
+    "p99": 50.329573154449456
+   },
+   "probe_delay_ms": 0,
+   "found_with_buffer": 1.0,
+   "found_without_buffer": 1.0,
+   "n_probes": 24
+  },
+  "goodput_rps": 30.0
+ },
+ {
+  "embedder": "sim",
+  "sim_ms": 25.0,
+  "sim_cores": 1,
+  "policy": "off",
+  "method": "ladder",
+  "rps_offered": 35.0,
+  "seconds": 8.0,
+  "requests": 280,
+  "wall_s": 8.38,
+  "http_status": {
+   "200": 280
+  },
+  "served": 280,
+  "served_rps": 35.0,
+  "degraded": 188,
+  "shed_or_degrade_reasons": {
+   "deadline": 188
+  },
+  "mismatched_ids_or_sessions": 0,
+  "latency_all_ms": {
+   "p50": 253.41320928572486,
+   "p95": 255.68482214289077,
+   "p99": 291.74432744857353,
+   "max": 326.59078314287626
+  },
+  "latency_served_ms": {
+   "p50": 253.41320928572486,
+   "p95": 255.68482214289077,
+   "p99": 291.74432744857353
+  },
+  "samples": 280,
+  "p99_reliable": false,
+  "encoder": {
+   "admitted": 0,
+   "shed": 0,
+   "expired": 0,
+   "served": 328,
+   "workers": 1,
+   "queue_max": 64,
+   "policy": "off",
+   "ewma_encode_ms": 23.8,
+   "max_wait_ms": 200.0
+  },
+  "vector_cache": {
+   "hits": 41,
+   "misses": 319
+  },
+  "write_rps": 3.0,
+  "writes_in_window": 24,
+  "freshness_under_load": {
+   "n_writes": 24,
+   "index_lag_ms": {
+    "p50": 44.968247413635254,
+    "p95": 73.34591150283813,
+    "p99": 79.68591451644897
+   },
+   "probe_delay_ms": 0,
+   "found_with_buffer": 1.0,
+   "found_without_buffer": 1.0,
+   "n_probes": 24
+  },
+  "goodput_rps": 11.5
+ },
+ {
+  "embedder": "sim",
+  "sim_ms": 25.0,
+  "sim_cores": 1,
+  "policy": "off",
+  "method": "ladder",
+  "rps_offered": 40.0,
+  "seconds": 8.0,
+  "requests": 320,
+  "wall_s": 9.53,
+  "http_status": {
+   "200": 320
+  },
+  "served": 320,
+  "served_rps": 40.0,
+  "degraded": 267,
+  "shed_or_degrade_reasons": {
+   "deadline": 267
+  },
+  "mismatched_ids_or_sessions": 0,
+  "latency_all_ms": {
+   "p50": 254.03044150002074,
+   "p95": 256.20003525001493,
+   "p99": 257.21622393001496,
+   "max": 260.0792369999567
+  },
+  "latency_served_ms": {
+   "p50": 254.03044150002074,
+   "p95": 256.20003525001493,
+   "p99": 257.21622393001496
+  },
+  "samples": 320,
+  "p99_reliable": false,
+  "encoder": {
+   "admitted": 0,
+   "shed": 0,
+   "expired": 0,
+   "served": 368,
+   "workers": 1,
+   "queue_max": 64,
+   "policy": "off",
+   "ewma_encode_ms": 35.39,
+   "max_wait_ms": 200.0
+  },
+  "vector_cache": {
+   "hits": 49,
+   "misses": 359
+  },
+  "write_rps": 3.0,
+  "writes_in_window": 24,
+  "freshness_under_load": {
+   "n_writes": 24,
+   "index_lag_ms": {
+    "p50": 49.254655838012695,
+    "p95": 102.84572839736937,
+    "p99": 109.87322330474854
+   },
+   "probe_delay_ms": 0,
+   "found_with_buffer": 1.0,
+   "found_without_buffer": 1.0,
+   "n_probes": 24
+  },
+  "goodput_rps": 6.6
+ },
+ {
+  "embedder": "sim",
+  "sim_ms": 25.0,
+  "sim_cores": 1,
+  "policy": "off",
+  "method": "ladder",
+  "rps_offered": 50.0,
+  "seconds": 8.0,
+  "requests": 400,
+  "wall_s": 9.83,
+  "http_status": {
+   "200": 400
+  },
+  "served": 400,
+  "served_rps": 50.0,
+  "degraded": 366,
+  "shed_or_degrade_reasons": {
+   "deadline": 366
+  },
+  "mismatched_ids_or_sessions": 0,
+  "latency_all_ms": {
+   "p50": 254.08248450000315,
+   "p95": 256.1836607999908,
+   "p99": 257.6099746899803,
+   "max": 261.7088820000504
+  },
+  "latency_served_ms": {
+   "p50": 254.08248450000315,
+   "p95": 256.1836607999908,
+   "p99": 257.6099746899803
+  },
+  "samples": 400,
+  "p99_reliable": false,
+  "encoder": {
+   "admitted": 0,
+   "shed": 0,
+   "expired": 0,
+   "served": 448,
+   "workers": 1,
+   "queue_max": 64,
+   "policy": "off",
+   "ewma_encode_ms": 20.78,
+   "max_wait_ms": 200.0
+  },
+  "vector_cache": {
+   "hits": 30,
+   "misses": 368
+  },
+  "write_rps": 3.0,
+  "writes_in_window": 24,
+  "freshness_under_load": {
+   "n_writes": 24,
+   "index_lag_ms": {
+    "p50": 45.079708099365234,
+    "p95": 99.24978017807003,
+    "p99": 122.9044198989868
+   },
+   "probe_delay_ms": 0,
+   "found_with_buffer": 1.0,
+   "found_without_buffer": 1.0,
+   "n_probes": 24
+  },
+  "goodput_rps": 4.2
+ },
+ {
+  "embedder": "sim",
+  "sim_ms": 25.0,
+  "sim_cores": 1,
+  "policy": "off",
+  "method": "ladder",
+  "rps_offered": 60.0,
+  "seconds": 8.0,
+  "requests": 480,
+  "wall_s": 9.15,
+  "http_status": {
+   "200": 480
+  },
+  "served": 480,
+  "served_rps": 60.0,
+  "degraded": 457,
+  "shed_or_degrade_reasons": {
+   "deadline": 457
+  },
+  "mismatched_ids_or_sessions": 0,
+  "latency_all_ms": {
+   "p50": 254.95032033330745,
+   "p95": 259.46991148335314,
+   "p99": 346.4569073134077,
+   "max": 381.4629906667051
+  },
+  "latency_served_ms": {
+   "p50": 254.95032033330745,
+   "p95": 259.46991148335314,
+   "p99": 346.4569073134077
+  },
+  "samples": 480,
+  "p99_reliable": false,
+  "encoder": {
+   "admitted": 0,
+   "shed": 0,
+   "expired": 0,
+   "served": 528,
+   "workers": 1,
+   "queue_max": 64,
+   "policy": "off",
+   "ewma_encode_ms": 23.35,
+   "max_wait_ms": 200.0
+  },
+  "vector_cache": {
+   "hits": 32,
+   "misses": 337
+  },
+  "write_rps": 3.0,
+  "writes_in_window": 24,
+  "freshness_under_load": {
+   "n_writes": 24,
+   "index_lag_ms": {
+    "p50": 52.15787887573242,
+    "p95": 88.51222991943358,
+    "p99": 111.01651191711424
+   },
+   "probe_delay_ms": 0,
+   "found_with_buffer": 1.0,
+   "found_without_buffer": 1.0,
+   "n_probes": 24
+  },
+  "goodput_rps": 2.9
+ },
+ {
+  "embedder": "sim",
+  "sim_ms": 25.0,
+  "sim_cores": 1,
+  "policy": "off",
+  "method": "ladder",
+  "rps_offered": 80.0,
+  "seconds": 8.0,
+  "requests": 640,
+  "wall_s": 9.68,
+  "http_status": {
+   "200": 640
+  },
+  "served": 640,
+  "served_rps": 80.0,
+  "degraded": 627,
+  "shed_or_degrade_reasons": {
+   "deadline": 627
+  },
+  "mismatched_ids_or_sessions": 0,
+  "latency_all_ms": {
+   "p50": 254.45226100003993,
+   "p95": 258.98077040013163,
+   "p99": 337.3066526800188,
+   "max": 376.07206100005897
+  },
+  "latency_served_ms": {
+   "p50": 254.45226100003993,
+   "p95": 258.98077040013163,
+   "p99": 337.3066526800188
+  },
+  "samples": 640,
+  "p99_reliable": false,
+  "encoder": {
+   "admitted": 0,
+   "shed": 0,
+   "expired": 0,
+   "served": 688,
+   "workers": 1,
+   "queue_max": 64,
+   "policy": "off",
+   "ewma_encode_ms": 18.86,
+   "max_wait_ms": 200.0
+  },
+  "vector_cache": {
+   "hits": 44,
+   "misses": 358
+  },
+  "write_rps": 3.0,
+  "writes_in_window": 24,
+  "freshness_under_load": {
+   "n_writes": 24,
+   "index_lag_ms": {
+    "p50": 48.61032962799072,
+    "p95": 110.83786487579343,
+    "p99": 197.15494155883783
+   },
+   "probe_delay_ms": 0,
+   "found_with_buffer": 1.0,
+   "found_without_buffer": 1.0,
+   "n_probes": 24
+  },
+  "goodput_rps": 1.6
+ },
+ {
+  "embedder": "sim",
+  "sim_ms": 25.0,
+  "sim_cores": 1,
+  "policy": "shed",
+  "method": "ladder",
+  "rps_offered": 25.0,
+  "seconds": 8.0,
+  "requests": 200,
+  "wall_s": 7.99,
+  "http_status": {
+   "200": 200
+  },
+  "served": 200,
+  "served_rps": 25.0,
+  "degraded": 0,
+  "shed_or_degrade_reasons": {},
+  "mismatched_ids_or_sessions": 0,
+  "latency_all_ms": {
+   "p50": 36.9908184999872,
+   "p95": 80.49036264997085,
+   "p99": 85.42804387003571,
+   "max": 88.34022899998217
+  },
+  "latency_served_ms": {
+   "p50": 36.9908184999872,
+   "p95": 80.49036264997085,
+   "p99": 85.42804387003571
+  },
+  "samples": 200,
+  "p99_reliable": false,
+  "encoder": {
+   "admitted": 0,
+   "shed": 0,
+   "expired": 0,
+   "served": 248,
+   "workers": 1,
+   "queue_max": 64,
+   "policy": "shed",
+   "ewma_encode_ms": 24.37,
+   "max_wait_ms": 200.0
+  },
+  "vector_cache": {
+   "hits": 40,
+   "misses": 248
+  },
+  "write_rps": 3.0,
+  "writes_in_window": 24,
+  "freshness_under_load": {
+   "n_writes": 24,
+   "index_lag_ms": {
+    "p50": 28.05614471435547,
+    "p95": 39.50541019439697,
+    "p99": 39.60899114608765
+   },
+   "probe_delay_ms": 0,
+   "found_with_buffer": 1.0,
+   "found_without_buffer": 1.0,
+   "n_probes": 24
+  },
+  "goodput_rps": 25.0
+ },
+ {
+  "embedder": "sim",
+  "sim_ms": 25.0,
+  "sim_cores": 1,
+  "policy": "shed",
+  "method": "ladder",
+  "rps_offered": 30.0,
+  "seconds": 8.0,
+  "requests": 240,
+  "wall_s": 8.12,
+  "http_status": {
+   "200": 240
+  },
+  "served": 240,
+  "served_rps": 30.0,
+  "degraded": 0,
+  "shed_or_degrade_reasons": {},
+  "mismatched_ids_or_sessions": 0,
+  "latency_all_ms": {
+   "p50": 63.073867333287126,
+   "p95": 155.24017749992808,
+   "p99": 192.9601952233315,
+   "max": 201.27240766669274
+  },
+  "latency_served_ms": {
+   "p50": 63.073867333287126,
+   "p95": 155.24017749992808,
+   "p99": 192.9601952233315
+  },
+  "samples": 240,
+  "p99_reliable": false,
+  "encoder": {
+   "admitted": 0,
+   "shed": 0,
+   "expired": 0,
+   "served": 288,
+   "workers": 1,
+   "queue_max": 64,
+   "policy": "shed",
+   "ewma_encode_ms": 21.6,
+   "max_wait_ms": 200.0
+  },
+  "vector_cache": {
+   "hits": 39,
+   "misses": 288
+  },
+  "write_rps": 3.0,
+  "writes_in_window": 24,
+  "freshness_under_load": {
+   "n_writes": 24,
+   "index_lag_ms": {
+    "p50": 27.483582496643066,
+    "p95": 42.278683185577364,
+    "p99": 73.47341775894164
+   },
+   "probe_delay_ms": 0,
+   "found_with_buffer": 1.0,
+   "found_without_buffer": 0.9583333333333334,
+   "n_probes": 24
+  },
+  "goodput_rps": 30.0
+ },
+ {
+  "embedder": "sim",
+  "sim_ms": 25.0,
+  "sim_cores": 1,
+  "policy": "shed",
+  "method": "ladder",
+  "rps_offered": 35.0,
+  "seconds": 8.0,
+  "requests": 280,
+  "wall_s": 8.15,
+  "http_status": {
+   "200": 280
+  },
+  "served": 280,
+  "served_rps": 35.0,
+  "degraded": 29,
+  "shed_or_degrade_reasons": {
+   "encoder_saturated": 21,
+   "deadline": 8
+  },
+  "mismatched_ids_or_sessions": 0,
+  "latency_all_ms": {
+   "p50": 196.48523335712298,
+   "p95": 241.20739686424602,
+   "p99": 281.55383617144093,
+   "max": 352.81210328560064
+  },
+  "latency_served_ms": {
+   "p50": 196.48523335712298,
+   "p95": 241.20739686424602,
+   "p99": 281.55383617144093
+  },
+  "samples": 280,
+  "p99_reliable": false,
+  "encoder": {
+   "admitted": 0,
+   "shed": 30,
+   "expired": 0,
+   "served": 298,
+   "workers": 1,
+   "queue_max": 64,
+   "policy": "shed",
+   "ewma_encode_ms": 23.02,
+   "max_wait_ms": 200.0
+  },
+  "vector_cache": {
+   "hits": 31,
+   "misses": 298
+  },
+  "write_rps": 3.0,
+  "writes_in_window": 24,
+  "freshness_under_load": {
+   "n_writes": 24,
+   "index_lag_ms": {
+    "p50": 45.24874687194824,
+    "p95": 68.89516115188597,
+    "p99": 70.96421957015991
+   },
+   "probe_delay_ms": 0,
+   "found_with_buffer": 1.0,
+   "found_without_buffer": 1.0,
+   "n_probes": 24
+  },
+  "goodput_rps": 31.4
+ },
+ {
+  "embedder": "sim",
+  "sim_ms": 25.0,
+  "sim_cores": 1,
+  "policy": "shed",
+  "method": "ladder",
+  "rps_offered": 40.0,
+  "seconds": 8.0,
+  "requests": 320,
+  "wall_s": 8.15,
+  "http_status": {
+   "200": 320
+  },
+  "served": 320,
+  "served_rps": 40.0,
+  "degraded": 68,
+  "shed_or_degrade_reasons": {
+   "encoder_saturated": 52,
+   "deadline": 16
+  },
+  "mismatched_ids_or_sessions": 0,
+  "latency_all_ms": {
+   "p50": 210.9976945000085,
+   "p95": 254.20073810005306,
+   "p99": 280.9210373499969,
+   "max": 310.0698719999855
+  },
+  "latency_served_ms": {
+   "p50": 210.9976945000085,
+   "p95": 254.20073810005306,
+   "p99": 280.9210373499969
+  },
+  "samples": 320,
+  "p99_reliable": false,
+  "encoder": {
+   "admitted": 0,
+   "shed": 75,
+   "expired": 0,
+   "served": 293,
+   "workers": 1,
+   "queue_max": 64,
+   "policy": "shed",
+   "ewma_encode_ms": 22.51,
+   "max_wait_ms": 200.0
+  },
+  "vector_cache": {
+   "hits": 27,
+   "misses": 301
+  },
+  "write_rps": 3.0,
+  "writes_in_window": 24,
+  "freshness_under_load": {
+   "n_writes": 24,
+   "index_lag_ms": {
+    "p50": 48.87855052947998,
+    "p95": 101.2451648712158,
+    "p99": 162.406849861145
+   },
+   "probe_delay_ms": 0,
+   "found_with_buffer": 1.0,
+   "found_without_buffer": 1.0,
+   "n_probes": 24
+  },
+  "goodput_rps": 31.5
+ },
+ {
+  "embedder": "sim",
+  "sim_ms": 25.0,
+  "sim_cores": 1,
+  "policy": "shed",
+  "method": "ladder",
+  "rps_offered": 50.0,
+  "seconds": 8.0,
+  "requests": 400,
+  "wall_s": 8.15,
+  "http_status": {
+   "200": 400
+  },
+  "served": 400,
+  "served_rps": 50.0,
+  "degraded": 157,
+  "shed_or_degrade_reasons": {
+   "encoder_saturated": 129,
+   "deadline": 28
+  },
+  "mismatched_ids_or_sessions": 0,
+  "latency_all_ms": {
+   "p50": 208.1163199999878,
+   "p95": 255.80602620000832,
+   "p99": 323.0403574199783,
+   "max": 392.76724400008334
+  },
+  "latency_served_ms": {
+   "p50": 208.1163199999878,
+   "p95": 255.80602620000832,
+   "p99": 323.0403574199783
+  },
+  "samples": 400,
+  "p99_reliable": false,
+  "encoder": {
+   "admitted": 0,
+   "shed": 155,
+   "expired": 0,
+   "served": 293,
+   "workers": 1,
+   "queue_max": 64,
+   "policy": "shed",
+   "ewma_encode_ms": 22.34,
+   "max_wait_ms": 200.0
+  },
+  "vector_cache": {
+   "hits": 20,
+   "misses": 298
+  },
+  "write_rps": 3.0,
+  "writes_in_window": 24,
+  "freshness_under_load": {
+   "n_writes": 24,
+   "index_lag_ms": {
+    "p50": 50.269126892089844,
+    "p95": 88.79233598709106,
+    "p99": 89.6045970916748
+   },
+   "probe_delay_ms": 0,
+   "found_with_buffer": 1.0,
+   "found_without_buffer": 0.8181818181818182,
+   "n_probes": 24
+  },
+  "goodput_rps": 30.4
+ },
+ {
+  "embedder": "sim",
+  "sim_ms": 25.0,
+  "sim_cores": 1,
+  "policy": "shed",
+  "method": "ladder",
+  "rps_offered": 60.0,
+  "seconds": 8.0,
+  "requests": 480,
+  "wall_s": 8.2,
+  "http_status": {
+   "200": 480
+  },
+  "served": 480,
+  "served_rps": 60.0,
+  "degraded": 210,
+  "shed_or_degrade_reasons": {
+   "encoder_saturated": 197,
+   "deadline": 13
+  },
+  "mismatched_ids_or_sessions": 0,
+  "latency_all_ms": {
+   "p50": 208.82745950001436,
+   "p95": 245.00548536666426,
+   "p99": 257.4335948600776,
+   "max": 311.34556966662785
+  },
+  "latency_served_ms": {
+   "p50": 208.82745950001436,
+   "p95": 245.00548536666426,
+   "p99": 257.4335948600776
+  },
+  "samples": 480,
+  "p99_reliable": false,
+  "encoder": {
+   "admitted": 0,
+   "shed": 240,
+   "expired": 0,
+   "served": 288,
+   "workers": 1,
+   "queue_max": 64,
+   "policy": "shed",
+   "ewma_encode_ms": 25.77,
+   "max_wait_ms": 200.0
+  },
+  "vector_cache": {
+   "hits": 11,
+   "misses": 306
+  },
+  "write_rps": 3.0,
+  "writes_in_window": 24,
+  "freshness_under_load": {
+   "n_writes": 24,
+   "index_lag_ms": {
+    "p50": 58.39896202087402,
+    "p95": 98.56778383255002,
+    "p99": 103.43586921691895
+   },
+   "probe_delay_ms": 0,
+   "found_with_buffer": 1.0,
+   "found_without_buffer": 0.3333333333333333,
+   "n_probes": 24
+  },
+  "goodput_rps": 33.8
+ },
+ {
+  "embedder": "sim",
+  "sim_ms": 25.0,
+  "sim_cores": 1,
+  "policy": "shed",
+  "method": "ladder",
+  "rps_offered": 80.0,
+  "seconds": 8.0,
+  "requests": 640,
+  "wall_s": 8.19,
+  "http_status": {
+   "200": 640
+  },
+  "served": 640,
+  "served_rps": 80.0,
+  "degraded": 390,
+  "shed_or_degrade_reasons": {
+   "encoder_saturated": 359,
+   "deadline": 31
+  },
+  "mismatched_ids_or_sessions": 0,
+  "latency_all_ms": {
+   "p50": 6.709103000048344,
+   "p95": 249.98272839998194,
+   "p99": 257.7862459599885,
+   "max": 337.92247300004874
+  },
+  "latency_served_ms": {
+   "p50": 6.709103000048344,
+   "p95": 249.98272839998194,
+   "p99": 257.7862459599885
+  },
+  "samples": 640,
+  "p99_reliable": false,
+  "encoder": {
+   "admitted": 0,
+   "shed": 397,
+   "expired": 0,
+   "served": 291,
+   "workers": 1,
+   "queue_max": 64,
+   "policy": "shed",
+   "ewma_encode_ms": 25.85,
+   "max_wait_ms": 200.0
+  },
+  "vector_cache": {
+   "hits": 9,
+   "misses": 292
+  },
+  "write_rps": 3.0,
+  "writes_in_window": 24,
+  "freshness_under_load": {
+   "n_writes": 24,
+   "index_lag_ms": {
+    "p50": 45.14122009277344,
+    "p95": 84.56526994705197,
+    "p99": 94.1372013092041
+   },
+   "probe_delay_ms": 0,
+   "found_with_buffer": 1.0,
+   "found_without_buffer": 0.6666666666666666,
+   "n_probes": 24
+  },
+  "goodput_rps": 31.2
+ }
+]
