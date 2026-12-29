@@ -6,7 +6,9 @@ from tests.conftest import make_settings
 
 
 async def test_parallel_assistants_and_session_isolation(tmp_path, sample):
-    app = create_app(make_settings(tmp_path))
+    # overload_policy="off": this tests parallel-assistant session isolation, not overload shedding
+    # (20 simultaneous cold bge hybrid encodes legitimately trigger 503 under default shedding).
+    app = create_app(make_settings(tmp_path, overload_policy="off"))
     async with app.router.lifespan_context(app):
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
             for sid in ("S1", "S2"):

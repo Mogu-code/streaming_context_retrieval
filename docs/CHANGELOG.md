@@ -18,7 +18,13 @@ Changed / Fixed (`v03-verify`):
 Fixed in `feature/v03-stage-e`:
 - Chunker sentence-splitting order bug and merged-chunk tail truncation (keeps newest message whole); non-blocking worker retry backoff; WebSocket send lock + SQLite off the event loop; rejects reusing deleted `message_id`.
 
-Tests: `EMBEDDER=hash` 36 -> 50 passed (11.55s). On unmodified `feature/v03-stage-e`, `EMBEDDER=bge` gave 1 failed / 35 passed (`test_parallel_assistants_and_session_isolation` received HTTP 503 under `OVERLOAD_POLICY=shed` when 20 concurrent cold `hybrid` requests hit `encoder_workers=1, encoder_max_wait_ms=200`).
+Merged from `feature/v03-stage-e` (`4cd1549` -> `3d10bda`):
+- `RetrievedItem.contains_superseded` (`app/schemas/retrieval.py`, `app/storage/sqlite_store.py`, `app/retrieval/hybrid.py`, `tests/test_buffer_validity.py`): flags chunks whose `covered_message_ids` include any superseded message; `validity="current_only"` excludes them. *Caveat:* on merged chunks this also drops the newer valid anchor message (e.g. `flight_new#m3`), `prefer_current` is unchanged, and buffered chunks do not populate `contains_superseded`. `chunk_strategy="message"` + `EMBED_CONTEXT=1` avoids mixing superseded and current turns.
+
+Fixed in `v03-verify` (pre-merge):
+- `tests/test_concurrency.py::test_parallel_assistants_and_session_isolation` sets `overload_policy="off"` because it tests session isolation rather than overload shedding (20 simultaneous cold `bge` `hybrid` encodes legitimately hit HTTP `503` under default shedding).
+
+Tests: `EMBEDDER=hash` 36 -> **51 passed** (8.48s); `tests/test_concurrency.py` with `EMBEDDER=bge` (`HF_HUB_OFFLINE=1`) **1 passed** (21.33s). On unmodified `feature/v03-stage-e` (`23041bf`), `EMBEDDER=bge` gave 1 failed / 35 passed (`test_parallel_assistants_and_session_isolation` HTTP `503`).
 
 ## v0.2 (13 Dec 2026) — review of the v7 design + teammate add-on
 Added: read-your-writes buffer (keyword + dense) · per-session watermark · `supersedes` validity labels and `validity` modes · DELETE tombstones

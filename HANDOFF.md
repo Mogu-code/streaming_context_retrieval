@@ -8,7 +8,7 @@ _Verification machine: `13th Gen Intel(R) Core(TM) i7-13620H` (16 logical cores)
 * Branch lineage:
   * `main` (`f3af7b5`) = v0.1 + v0.2 (`294331f`, already merged) + v0.2 `bge` eval results (`locomo1/2` merged, `load_bge_*`).
   * `origin/feature/v03-stage-e` (`23041bf`, Adwika) = `main` + 1 commit implementing v0.3 overload control, WAL/FTS5 `skey`, UTC pushed-down filters, `EMBED_CONTEXT`, weighted RRF, vector cache, and reworked load harness.
-  * `v03-verify` = `origin/feature/v03-stage-e` + Task 2 throughput-reporting fix, Task 3 atomic cache get-or-encode + `overload.py` lock/accounting fixes, Task 4 feature tests, Task 5 real `bge` LoCoMo study, Task 6 real `bge` load sweep, and updated docs.
+  * `v03-verify` = `origin/feature/v03-stage-e` + Task 2 throughput-reporting fix, Task 3 atomic cache get-or-encode + `overload.py` lock/accounting fixes, Task 4 feature tests, Task 5 real `bge` LoCoMo study, Task 6 real `bge` load sweep, merge of `4cd1549` (`contains_superseded`), and updated docs.
 * Do **not** commit `locomo10.json` or `evaluation/datasets/locomo_conv*.json`. Always label `EMBEDDER=sim` results as **simulated**.
 
 ## 1. Verification status (what was actually run on `v03-verify`)
@@ -16,7 +16,8 @@ _Verification machine: `13th Gen Intel(R) Core(TM) i7-13620H` (16 logical cores)
 |---|---|---|
 | `pytest -q` (`EMBEDDER=hash`) on unmodified `feature/v03-stage-e` | **36 passed** in 24.06s | baseline |
 | `pytest -q` (`EMBEDDER=bge`, offline) on unmodified `feature/v03-stage-e` | **1 failed, 35 passed** in 225.53s | `tests/test_concurrency.py::test_parallel_assistants_and_session_isolation` hit HTTP `503` (`KeyError: 'query_id'`) under `OVERLOAD_POLICY=shed` |
-| `pytest -q` (`EMBEDDER=hash`) on `v03-verify` | **50 passed** in 11.55s | +14 new tests (`test_load_reporting.py`, `test_cache_race.py`, `test_v03_features.py`) |
+| `pytest -q` (`EMBEDDER=hash`) on `v03-verify` (post-merge `3d10bda` + `test_concurrency.py` fix) | **51 passed** in 8.48s | +14 new tests (`test_load_reporting.py`, `test_cache_race.py`, `test_v03_features.py`) + 1 test from `4cd1549` (`test_current_only_excludes_merged_chunk_containing_superseded_message`) |
+| `pytest -q tests/test_concurrency.py` (`EMBEDDER=bge`, offline) | **1 passed** in 21.33s | updated to `overload_policy="off"` (tests isolation, not shedding) |
 | `run_v03_locomo_study.py` (`EMBEDDER=bge`, `k=5`, `strict` + `covered`, 383q) | ran (`exit 0`) | `evaluation/results/v03_locomo_bge_study.json` |
 | `run_v03_bge_load_sweep.py` (`EMBEDDER=bge`, `shed` vs `off`, 36 runs) | ran (`exit 0`, 45m42s) | `evaluation/results/v03_bge_load_sweep.json` |
 | `overload_sweep_sim_*.json` (from `feature/v03-stage-e`) | **SIMULATED** (`--embedder sim --sim-ms 25`) | uses old nominal-seconds `goodput_rps` / `served_rps` — do not quote `off` throughput from those files |
@@ -29,6 +30,7 @@ _Verification machine: `13th Gen Intel(R) Core(TM) i7-13620H` (16 logical cores)
   * **Atomic vector cache (`v03-verify`):** single-pass `lookup_cached_vectors()` / `fill_missing_vectors()` + `EncoderService.encode_query_and_docs()` — hits return already-fetched vectors (counted once, zero eviction gap); misses always go through `run_query()`. `ewma_s`, `expired`, `served`, and `stats()` guarded by `self._lock`; `served` counts successes only.
   * **Storage & filters:** SQLite WAL + per-thread reader connections, indexed FTS5 `skey`, `(session_id, status)` index, UTC epoch `ts` + pushed-down filters (`app/retrieval/filters.py`), schema migration `_migrate` from v0.2, embedder-signature guard in `meta`, optional `QDRANT_URL`, deleted `message_id` reuse rejected.
   * **Retrieval & ingestion:** `EMBED_CONTEXT` (vector gets previous N turns; chunk content/coverage stay per-message), weighted RRF (`RRF_WEIGHT_*` + per-request `rrf_weights`), `RETRY_FAILED_ON_START`, `WS_MAX_MESSAGE_BYTES`, lazy `app` export, non-blocking worker retry backoff, chunker split-order and merged-tail fixes.
+  * **Merged-chunk validity (`4cd1549`):** `RetrievedItem.contains_superseded` flags any chunk whose `covered_message_ids` includes a superseded message; `validity="current_only"` drops those chunks (see Caveats in section 4).
   * **Eval harness fixes (`v03-verify`):** `served_rps` and `goodput_rps` (HTTP 200, non-degraded, `<= 250 ms` from scheduled time) divide by actual `wall_s`; legacy nominal-seconds figures preserved as `legacy_*_per_nominal_s`.
 
 ## 3. Verified results (`BAAI/bge-small-en-v1.5`, CPU)
@@ -76,8 +78,8 @@ Baseline single-query encode time (40 trials after 5 warm-up): **`mean = 13.649 
 | `off` | 35 | 79.8 | 12.5 | 0.0 | 35.0 | 1000 | 0 | 39,880 ms | 52,059 ms | 52,059 ms |
 | `off` | 40 | 96.1 | 10.4 | 0.0 | 40.0 | 1000 | 0 | 42,338 ms | 73,194 ms | 73,194 ms |
 
-* **Cool-CPU ceiling (`rep=0`, `shed`):** `10–35 rps` served `1000/1000` (`p50 = 31–38 ms`, `p99 = 54–93 ms`); `40 rps` served `849/1000` (`goodput = 31.9 rps`, `all p99 = 297 ms`). Full-pipeline ceiling is **~34–35 rps (~46–48% of the 73.3 rps encode-only ceiling)**.
-* **Thermal throttling / background variance (`rep=1`, `rep=2`):** laptop CPU slowed down during the 45-min continuous run (~8–10 rps sustained). `shed` adapted automatically via its EWMA delay bound to keep `p50 = 25–39 ms` / `p99 = 214–475 ms`, while `off` collapsed catastrophically (`p50 = 29–50 s`, `p99 = 54–94 s`, `goodput ≈ 0.0 rps`).
+* **Cool run, one worker, laptop CPU, in-process generator (`rep=0`, `shed`):** ceiling is **~34–35 rps** (~46–48% of the `73.3 rps` encode-only ceiling), with `all p99` **under 250 ms up to 35 rps** (`10–35 rps`: `1000/1000` served, `p50 = 31–38 ms`, `p99 = 54–93 ms`; `25 rps` had 1 shed and `p99 = 155 ms`), and **`31.9 rps` goodput at 40 rps** (`849` served / `151` shed, `all p99 = 297 ms`).
+* **Thermal-throttling warning on the 3-repeat medians:** the `shed` medians at **35 and 40 rps (`2.4` and `3.0 rps` goodput)** are **thermal-throttling artifacts, NOT system capacity** — the numbers are non-monotonic across repeats because laptop CPU frequency dropped sharply during `rep=1` (~8 rps) and `rep=2` (~10–25 rps) of the 45-min continuous run. The load generator also ran **in the same process as the server** (in-process ASGI). Under throttling, `shed` adapted automatically via its EWMA delay bound (`p50 = 25–39 ms`, `p99 = 214–475 ms`), while `off` collapsed catastrophically (`p50 = 29–50 s`, `p99 = 54–94 s`, `goodput ≈ 0.0 rps`).
 * **Does `off` reproduce the v0.2 collapse (671 s p50 / 676 s p99 at 40 rps)?** Qualitatively **yes** (unbounded queueing, zero shedding, 0.0 rps goodput at 40 rps); quantitatively **smaller** (`42.3 s` p50 / `73.2 s` p99 median vs `671 s / 676 s`), because v0.3 already ran `off` with WAL readers + `skey` + `query_pool`, `write_rps = 0`, 1,000 vs 1,200 requests, and a faster CPU (`13.6 ms` encode).
 
 ### 3.3 Earlier v0.2 results retained on `main` (see `evaluation/results/`)
@@ -85,8 +87,9 @@ Baseline single-query encode time (40 trials after 5 warm-up): **`mean = 13.649 
 * **Staleness (`seq_f40_*`, 6 queries, oracle labels):** `include` stale@k = 1.00; `prefer_current` = 0.00.
 
 ## 4. Remaining issues / limitations
-1. **`tests/test_concurrency.py::test_parallel_assistants_and_session_isolation` fails under `EMBEDDER=bge`** with default `OVERLOAD_POLICY=shed` (20 simultaneous cold `hybrid` requests exceed `encoder_max_wait_ms=200` and return HTTP 503). Fix options: single-flight coalescing of identical concurrent cold encodes, or explicitly testing isolation with `overload_policy="off"` / `method="ladder"`.
-2. **Laptop thermal throttling** skewed `rep=1` and `rep=2` of `v03_bge_load_sweep.json`. Rerun on a pinned/cooled server with `TORCH_NUM_THREADS` swept (1, 2, 4, 8) and with external `k6`/`wrk2` against `uvicorn` for publishable absolute numbers.
+1. **`contains_superseded` caveat on merged chunks (`4cd1549`):** `validity="current_only"` drops any merged chunk that covers a superseded message — including the **new, valid anchor message** itself (e.g., `flight_new#m3` merges `[flight_old, flight_new]`, so `current_only` returns **no** `flight_new` result, as asserted in `test_current_only_excludes_merged_chunk_containing_superseded_message`). Also, `prefer_current` still only demotes on anchor `superseded`, and buffered chunks do not populate `contains_superseded`. Using `chunk_strategy="message"` + `EMBED_CONTEXT=1` avoids mixing superseded and current turns in one chunk while beating `merged_w3` on LoCoMo strict R@5/NDCG@5 at 2.7× fewer tokens.
+2. **Load test scope & thermal throttling:** the cool first run (`rep=0`) is a **cool run, one worker, laptop CPU, in-process generator** (~34–35 rps ceiling; not a production/network number). The 3-repeat `shed` medians at 35 and 40 rps (`2.4` / `3.0 rps` goodput) are **thermal-throttling artifacts, not system capacity** (non-monotonic across repeats). Rerun on a pinned/cooled server with `TORCH_NUM_THREADS` swept (1, 2, 4, 8) and with external `k6`/`wrk2` against `uvicorn` for publishable absolute numbers.
+3. **Single-flight coalescing not built:** `test_parallel_assistants_and_session_isolation` now sets `overload_policy="off"` because it tests session isolation rather than shedding; identical concurrent cold query encodes still queue separately under `OVERLOAD_POLICY=shed`.
 3. **`EncoderService.ewma_s`** starts at `0.0` (cold-start burst admits before first encode finishes) and mixes multi-chunk ingest batch times with single-query durations.
 4. **`PriorityGate`** has no aging (continuous heavy reads can starve ingest).
 5. **Per-thread SQLite reader connections** (`self._local.db`) are not closed in `SQLiteStore.close()`.
@@ -96,7 +99,7 @@ Baseline single-query encode time (40 trials after 5 warm-up): **`mean = 13.649 
 9. **Still not built / open:** LongMemEval knowledge-update eval, `>= 50` sequential chains with two labellers, automatic supersession detector, answer-level LLM judge, ONNX INT8 encoder, auth/retention, CI workflow.
 
 ## 5. Next tasks (priority order)
-1. Fix or update `test_parallel_assistants_and_session_isolation` (and consider single-flight coalescing for identical concurrent cold query encodes).
+1. Decide how `current_only` + `merged` chunks should handle `contains_superseded` (keep dropping the anchor, rebuild/strip superseded turns inside merged chunks, or make `message` + `EMBED_CONTEXT=1` the default) and consider single-flight coalescing for identical concurrent cold query encodes.
 2. Run real `EMBEDDER=bge` `load_sweep` against a real `uvicorn` server (`k6`/`wrk2`), sweeping `TORCH_NUM_THREADS` (1, 2, 4) and `ENCODER_WORKERS` (1, 2), **with `write_rps > 0`** to measure freshness-under-load without thermal throttling.
 3. Test `msg_ctx1` with `rrf_weights` tuning and `EMBEDDER_MODEL` alternatives (e.g., `bge-base`, `e5-small-v2`), plus `method=ladder` load sweep under `bge`.
 4. Add `>= 50` sequential chains / LongMemEval knowledge-update dataset and an answer-level LLM judge.
