@@ -118,19 +118,41 @@ class EncoderService:
                 self._sample(time.perf_counter() - t_run)
 
         try:
-            return await asyncio.get_running_loop().run_in_executor(self.pool, job)
+            res = await asyncio.get_running_loop().run_in_executor(self.pool, job)
         except Expired:
-            self.expired += 1
+            with self._lock:
+                self.expired += 1
             raise
+        else:
+            with self._lock:
+                self.served += 1
+            return res
         finally:
             if self.shedding:
                 with self._lock:
                     self.admitted -= 1
-            self.served += 1
+
+    async def encode_query_and_docs(self, query: str, docs: list[str], vec_cache=None, deadline: Optional[float] = None):
+        """Atomic single-pass vector-cache get-or-encode path for queries + buffered docs.
+        Each key is looked up ONCE; hits return the already-fetched vectors without touching the encoder or
+        admission queue, and any miss always goes through run_query() (no check-then-use eviction gap)."""
+        from app.ingestion.embedder import fill_missing_vectors, lookup_cached_vectors
+
+        sig, qkey, qv, dvs, todo, missing_idx = lookup_cached_vectors(self.emb, query, docs, vec_cache)
+        if not todo:
+            return qv, dvs, 0, 0.0
+
+        def _fill():
+            t = time.perf_counter()
+            out_q, out_d, n_enc = fill_missing_vectors(self.emb, sig, qkey, qv, docs, dvs, todo, missing_idx, vec_cache)
+            return out_q, out_d, n_enc, (time.perf_counter() - t) * 1000
+
+        return await self.run_query(_fill, deadline=deadline)
 
     def _sample(self, dt: float) -> None:
-        """Feed the service-time estimate (every encoder call counts, ingest included: it occupies the same encoder)."""
-        self.ewma_s = dt if self.ewma_s == 0.0 else 0.8 * self.ewma_s + 0.2 * dt
+        """Feed the service-time estimate under lock (every encoder call counts, ingest included: it occupies the same encoder)."""
+        with self._lock:
+            self.ewma_s = dt if self.ewma_s == 0.0 else 0.8 * self.ewma_s + 0.2 * dt
 
     # ---------------------------------------------------------------- ingest lane (sync, low priority)
     def embed_ingest(self, texts: list[str]):
@@ -146,9 +168,10 @@ class EncoderService:
             self._sample(time.perf_counter() - t)
 
     def stats(self) -> dict:
-        return {"admitted": self.admitted, "shed": self.shed, "expired": self.expired, "served": self.served,
-                "workers": self.workers, "queue_max": self.queue_max, "policy": self.policy,
-                "ewma_encode_ms": round(self.ewma_s * 1000, 2), "max_wait_ms": self.max_wait_s * 1000}
+        with self._lock:
+            return {"admitted": self.admitted, "shed": self.shed, "expired": self.expired, "served": self.served,
+                    "workers": self.workers, "queue_max": self.queue_max, "policy": self.policy,
+                    "ewma_encode_ms": round(self.ewma_s * 1000, 2), "max_wait_ms": self.max_wait_s * 1000}
 
     def shutdown(self) -> None:
         self.pool.shutdown(wait=False, cancel_futures=True)

@@ -118,24 +118,21 @@ def embed_query(embedder, text: str) -> np.ndarray:
     return embedder.embed_query(text)[0] if hasattr(embedder, "embed_query") else embedder.embed([text])[0]
 
 
-def cache_covers(embedder, query: str, docs: list[str], cache) -> bool:
-    """True if the query vector and every buffered-doc vector are already cached (=> no encoder call is needed)."""
-    if cache is None:
-        return False
-    sig = embedder_signature(embedder)
-    return (cache.get((sig, "q", getattr(embedder, "QUERY_PREFIX", "") + query)) is not None
-            and all(cache.get((sig, "d", d)) is not None for d in docs))
-
-
-def encode_query_and_docs(embedder, query: str, docs: list[str], cache=None):
-    """ONE encoder call for whatever is missing from `cache` (the query vector and the not-yet-indexed buffered turns).
-    Returns (query_vec, doc_vecs, n_texts_encoded). With a warm cache the encoder is not called at all."""
+def lookup_cached_vectors(embedder, query: str, docs: list[str], cache=None):
+    """Single-pass cache lookup for query + buffered doc vectors (each key looked up ONCE).
+    Returns (sig, qkey, qv, dvs, todo_texts, missing_doc_indices)."""
     sig = embedder_signature(embedder)
     qtext = getattr(embedder, "QUERY_PREFIX", "") + query
     qkey = (sig, "q", qtext)
     qv = cache.get(qkey) if cache is not None else None
     dvs: list = [cache.get((sig, "d", d)) if cache is not None else None for d in docs]
-    todo = ([qtext] if qv is None else []) + [d for d, v in zip(docs, dvs) if v is None]
+    missing_idx = [j for j, v in enumerate(dvs) if v is None]
+    todo = ([qtext] if qv is None else []) + [docs[j] for j in missing_idx]
+    return sig, qkey, qv, dvs, todo, missing_idx
+
+
+def fill_missing_vectors(embedder, sig, qkey, qv, docs: list[str], dvs: list, todo: list[str], missing_idx: list[int], cache=None):
+    """Embed ONLY the previously missed texts and populate `cache`; returns (qv, dvs, n_encoded)."""
     if todo:
         vecs = embedder.embed(todo)
         i = 0
@@ -143,12 +140,18 @@ def encode_query_and_docs(embedder, query: str, docs: list[str], cache=None):
             qv, i = vecs[0], 1
             if cache is not None:
                 cache.put(qkey, qv)
-        for j, d in enumerate(docs):
-            if dvs[j] is None:
-                dvs[j] = vecs[i]; i += 1
-                if cache is not None:
-                    cache.put((sig, "d", d), dvs[j])
+        for j in missing_idx:
+            dvs[j] = vecs[i]; i += 1
+            if cache is not None:
+                cache.put((sig, "d", docs[j]), dvs[j])
     return qv, dvs, len(todo)
+
+
+def encode_query_and_docs(embedder, query: str, docs: list[str], cache=None):
+    """ONE encoder call for whatever is missing from `cache` (the query vector and the not-yet-indexed buffered turns).
+    Returns (query_vec, doc_vecs, n_texts_encoded). With a warm cache the encoder is not called at all."""
+    sig, qkey, qv, dvs, todo, missing_idx = lookup_cached_vectors(embedder, query, docs, cache)
+    return fill_missing_vectors(embedder, sig, qkey, qv, docs, dvs, todo, missing_idx, cache)
 
 
 _CACHE: dict = {}

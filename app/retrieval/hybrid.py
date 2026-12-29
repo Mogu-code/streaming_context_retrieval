@@ -24,7 +24,7 @@ from typing import Optional
 
 from app.core.overload import Expired, Overloaded
 from app.ingestion.chunker import embed_text_with_context
-from app.ingestion.embedder import STOP, _stem, cache_covers, encode_query_and_docs
+from app.ingestion.embedder import STOP, _stem, encode_query_and_docs
 from app.retrieval.filters import Filters, parse_filters, to_dt
 from app.retrieval.fusion import rrf
 from app.schemas.retrieval import LatencyBreakdown, RetrievalRequest, RetrievalResponse, RetrievedItem
@@ -152,11 +152,10 @@ class Retriever:
                 dense_ok, degraded, shed_reason = False, True, "queue_wait_exceeded"
             if dense_ok:
                 deadline_abs = None if budget is None else t_arr + budget
-                if cache_covers(self.emb, eff, embed_texts, self.vec_cache):
-                    # fully cached: no encoder work at all, so it neither queues behind real encodes nor can it be shed
-                    fut = asyncio.get_running_loop().create_future(); fut.set_result(self._encode_sync(eff, embed_texts)); enc_task = fut
-                elif self.encoder is not None:   # Overloaded / Expired are raised inside the task and handled where it is awaited (T1)
-                    enc_task = asyncio.ensure_future(self.encoder.run_query(self._encode_sync, eff, embed_texts, deadline=deadline_abs))
+                if self.encoder is not None:
+                    # Single atomic get-or-encode: hits return already-fetched vectors (no double lookup, no eviction gap);
+                    # misses always go through EncoderService admission control / priority gate / expiry.
+                    enc_task = asyncio.ensure_future(self.encoder.encode_query_and_docs(eff, embed_texts, self.vec_cache, deadline=deadline_abs))
                 else:
                     enc_task = asyncio.ensure_future(self._run(self._encode_sync, eff, embed_texts))
 

@@ -15,7 +15,7 @@
   python evaluation/scripts/load_test.py --embedder sim --sim-ms 25 --rps 50 --seconds 10 --write-rps 5 --method ladder
 """
 from __future__ import annotations
-import argparse, asyncio, json, pathlib, sys, time
+import argparse, asyncio, json, os, pathlib, platform, sys, time
 
 import httpx
 import numpy as np
@@ -26,6 +26,48 @@ from app.core.config import Settings  # noqa: E402
 from app.main import create_app  # noqa: E402
 
 
+def machine_info(embedder: str, model_name: str, torch_num_threads: int, encoder_workers: int) -> dict:
+    cpu = platform.processor() or "unknown"
+    if sys.platform == "win32":
+        try:
+            import winreg
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\CentralProcessor\0") as k:
+                cpu = str(winreg.QueryValueEx(k, "ProcessorNameString")[0]).strip()
+        except OSError:
+            pass
+    elif pathlib.Path("/proc/cpuinfo").exists():
+        for line in pathlib.Path("/proc/cpuinfo").read_text(errors="ignore").splitlines():
+            if line.lower().startswith("model name"):
+                cpu = line.split(":", 1)[1].strip()
+                break
+    return {
+        "cpu_model": cpu,
+        "logical_cores": os.cpu_count(),
+        "os": platform.platform(),
+        "python": platform.python_version(),
+        "embedder": embedder,
+        "model_name": model_name,
+        "torch_num_threads": torch_num_threads,
+        "encoder_workers": encoder_workers,
+    }
+
+
+def compute_throughput(lat_served: list[float], http_200: int, degraded: int, good_250: int,
+                       wall_s: float, nominal_s: float, deadline_ms: float = 250.0) -> dict:
+    """Compute wall-time throughput metrics and preserve legacy nominal-seconds figures under distinct names."""
+    wall_div = max(wall_s, 1e-9)
+    nom_div = max(nominal_s, 1e-9)
+    return {
+        "served_rps": round(len(lat_served) / wall_div, 2),
+        "goodput_rps": round(good_250 / wall_div, 2),
+        "goodput_deadline_ms": deadline_ms,
+        "good_250_count": good_250,
+        "non_degraded_200_rps": round(max(http_200 - degraded, 0) / wall_div, 2),
+        "legacy_served_per_nominal_s": round(len(lat_served) / nom_div, 2),
+        "legacy_goodput_per_nominal_s": round(max(http_200 - degraded, 0) / nom_div, 2),
+    }
+
+
 def pct(a, p):
     return float(np.percentile(a, p)) if len(a) else float("nan")
 
@@ -34,6 +76,8 @@ async def run(a) -> dict:
     s = Settings(); s.qdrant_path = s.sqlite_path = ":memory:"
     s.embedder, s.sim_encode_ms, s.sim_cores = a.embedder, a.sim_ms, a.sim_cores
     s.overload_policy, s.encoder_workers = a.policy, a.encoder_workers
+    if getattr(a, "torch_threads", None) is not None:
+        s.torch_num_threads = a.torch_threads
     if a.max_wait_ms is not None:
         s.encoder_max_wait_ms = a.max_wait_ms
     s.query_embed_cache = a.vec_cache
@@ -43,7 +87,7 @@ async def run(a) -> dict:
     data = json.loads(pathlib.Path(a.dataset).read_text())
     qs = data["queries"]
     async with app.router.lifespan_context(app):
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t", timeout=120) as cl:
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t", timeout=getattr(a, "timeout", 120)) as cl:
             sessions = [f"load{i}" for i in range(a.sessions)]
             for sid in sessions:
                 await cl.post("/sessions", json={"session_id": sid})
@@ -53,14 +97,14 @@ async def run(a) -> dict:
                 await asyncio.sleep(0.05)                    # drain the seed burst BEFORE the window opens
             c = app.state.c
             codes: dict[int, int] = {}
-            lat_all, lat_served, degraded, shed_reasons, bad = [], [], 0, {}, 0
+            lat_all, lat_served, degraded, good_250, shed_reasons, bad = [], [], 0, 0, {}, 0
             n = int(a.rps * a.seconds)
             probes = {"on": [], "off": []}
             writes: list[tuple[str, str, float]] = []        # (session, message_id, ack_time)
             t0 = time.perf_counter()
 
             async def one(i, target):
-                nonlocal degraded, bad
+                nonlocal degraded, good_250, bad
                 sid = sessions[i % len(sessions)]
                 base = qs[(i if a.distinct <= 0 else i % a.distinct) % len(qs)]["query"]
                 q = f"{base} ref{i if a.distinct <= 0 else i % a.distinct}"
@@ -78,6 +122,8 @@ async def run(a) -> dict:
                         if j.get("degraded"):
                             degraded += 1
                             shed_reasons[j.get("shed_reason") or "deadline"] = shed_reasons.get(j.get("shed_reason") or "deadline", 0) + 1
+                        elif ms <= 250.0:
+                            good_250 += 1
                     elif r.status_code == 503:
                         shed_reasons[r.json().get("reason", "503")] = shed_reasons.get(r.json().get("reason", "503"), 0) + 1
                 except Exception:
@@ -123,10 +169,12 @@ async def run(a) -> dict:
                     lags.append((m["indexed_at"] - m["received_at"]) * 1000)
             enc = c.encoder.stats()
             vc = {"hits": c.vec_cache.hits, "misses": c.vec_cache.misses} if c.vec_cache is not None else None
-    served_rps = len(lat_served) / a.seconds
-    out = {"embedder": a.embedder, "sim_ms": a.sim_ms if a.embedder == "sim" else None, "sim_cores": a.sim_cores if a.embedder == "sim" else None,
-           "policy": a.policy, "method": a.method, "rps_offered": a.rps, "seconds": a.seconds, "requests": n, "wall_s": round(wall, 2),
-           "http_status": {str(k): v for k, v in sorted(codes.items())}, "served": len(lat_served), "served_rps": round(served_rps, 1),
+            mi = machine_info(c.embedder.name, getattr(c.embedder, "model_name", c.embedder.name), s.torch_num_threads, s.encoder_workers)
+            tp = compute_throughput(lat_served, codes.get(200, 0), degraded, good_250, wall, a.seconds)
+    out = {"simulated": a.embedder == "sim", "machine": mi,
+           "embedder": a.embedder, "sim_ms": a.sim_ms if a.embedder == "sim" else None, "sim_cores": a.sim_cores if a.embedder == "sim" else None,
+           "policy": a.policy, "method": a.method, "rps_offered": a.rps, "seconds": a.seconds, "requests": n, "wall_s": round(wall, 3),
+           "http_status": {str(k): v for k, v in sorted(codes.items())}, "served": len(lat_served), **tp,
            "degraded": degraded, "shed_or_degrade_reasons": shed_reasons, "mismatched_ids_or_sessions": bad,
            "latency_all_ms": {"p50": pct(lat_all, 50), "p95": pct(lat_all, 95), "p99": pct(lat_all, 99), "max": max(lat_all, default=float("nan"))},
            "latency_served_ms": {"p50": pct(lat_served, 50), "p95": pct(lat_served, 95), "p99": pct(lat_served, 99)},
@@ -150,6 +198,7 @@ if __name__ == "__main__":
     ap.add_argument("--max-wait-ms", type=float, default=None); ap.add_argument("--vec-cache", type=int, default=2048)
     ap.add_argument("--distinct", type=int, default=0, help="0 = every query distinct; N = cycle N distinct queries")
     ap.add_argument("--embed-context", type=int, default=None); ap.add_argument("--probe-delay-ms", type=float, default=0)
+    ap.add_argument("--torch-threads", type=int, default=None)
     ap.add_argument("--out")
     a = ap.parse_args()
     res = asyncio.run(run(a))

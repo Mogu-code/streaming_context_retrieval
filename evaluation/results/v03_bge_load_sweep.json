@@ -1,0 +1,3036 @@
+{
+ "simulated": false,
+ "machine": {
+  "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+  "logical_cores": 16,
+  "os": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.9",
+  "embedder": "bge",
+  "model_name": "BAAI/bge-small-en-v1.5",
+  "torch_num_threads": 0,
+  "encoder_workers": 1
+ },
+ "method": "hybrid",
+ "min_samples": 1000,
+ "repeats": 3,
+ "encode_time_benchmark": {
+  "n_trials": 40,
+  "mean_ms": 13.649,
+  "p50_ms": 13.6,
+  "p95_ms": 14.584,
+  "p99_ms": 15.794,
+  "min_ms": 12.458,
+  "max_ms": 16.346,
+  "theoretical_rps_per_worker_from_mean": 73.27,
+  "theoretical_rps_per_worker_from_p50": 73.53
+ },
+ "theoretical_ceiling_rps_mean": 73.27,
+ "theoretical_ceiling_rps_p50": 73.53,
+ "runs": [
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "shed",
+   "method": "hybrid",
+   "rps_offered": 10.0,
+   "seconds": 100.0,
+   "requests": 1000,
+   "wall_s": 99.936,
+   "http_status": {
+    "200": 1000
+   },
+   "served": 1000,
+   "served_rps": 10.01,
+   "goodput_rps": 10.01,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 1000,
+   "non_degraded_200_rps": 10.01,
+   "legacy_served_per_nominal_s": 10.0,
+   "legacy_goodput_per_nominal_s": 10.0,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {},
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 31.91575000528246,
+    "p95": 49.05753995990381,
+    "p99": 54.39785287948325,
+    "max": 102.60599991306663
+   },
+   "latency_served_ms": {
+    "p50": 31.91575000528246,
+    "p95": 49.05753995990381,
+    "p99": 54.39785287948325
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 0,
+    "expired": 0,
+    "served": 1000,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "shed",
+    "ewma_encode_ms": 17.29,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 0
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "shed",
+   "method": "hybrid",
+   "rps_offered": 20.0,
+   "seconds": 50.0,
+   "requests": 1000,
+   "wall_s": 49.974,
+   "http_status": {
+    "200": 1000
+   },
+   "served": 1000,
+   "served_rps": 20.01,
+   "goodput_rps": 20.01,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 1000,
+   "non_degraded_200_rps": 20.01,
+   "legacy_served_per_nominal_s": 20.0,
+   "legacy_goodput_per_nominal_s": 20.0,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {},
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 32.119099982082844,
+    "p95": 58.103985036723316,
+    "p99": 68.22318513644859,
+    "max": 124.86189999617636
+   },
+   "latency_served_ms": {
+    "p50": 32.119099982082844,
+    "p95": 58.103985036723316,
+    "p99": 68.22318513644859
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 0,
+    "expired": 0,
+    "served": 1000,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "shed",
+    "ewma_encode_ms": 17.19,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 0
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "shed",
+   "method": "hybrid",
+   "rps_offered": 25.0,
+   "seconds": 40.0,
+   "requests": 1000,
+   "wall_s": 40.004,
+   "http_status": {
+    "200": 999,
+    "503": 1
+   },
+   "served": 999,
+   "served_rps": 24.97,
+   "goodput_rps": 24.85,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 994,
+   "non_degraded_200_rps": 24.97,
+   "legacy_served_per_nominal_s": 24.98,
+   "legacy_goodput_per_nominal_s": 24.98,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {
+    "encoder_saturated": 1
+   },
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 31.92215005401522,
+    "p95": 57.73701991420237,
+    "p99": 154.9249902018341,
+    "max": 305.67610007710755
+   },
+   "latency_served_ms": {
+    "p50": 31.931000063195825,
+    "p95": 57.75683992542323,
+    "p99": 155.46938020270218
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 1,
+    "expired": 0,
+    "served": 999,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "shed",
+    "ewma_encode_ms": 17.9,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 0
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "shed",
+   "method": "hybrid",
+   "rps_offered": 30.0,
+   "seconds": 33.34,
+   "requests": 1000,
+   "wall_s": 33.33,
+   "http_status": {
+    "200": 1000
+   },
+   "served": 1000,
+   "served_rps": 30.0,
+   "goodput_rps": 30.0,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 1000,
+   "non_degraded_200_rps": 30.0,
+   "legacy_served_per_nominal_s": 29.99,
+   "legacy_goodput_per_nominal_s": 29.99,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {},
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 31.068250071257353,
+    "p95": 59.03481842251494,
+    "p99": 66.45111362915486,
+    "max": 102.9738001525402
+   },
+   "latency_served_ms": {
+    "p50": 31.068250071257353,
+    "p95": 59.03481842251494,
+    "p99": 66.45111362915486
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 0,
+    "expired": 0,
+    "served": 1000,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "shed",
+    "ewma_encode_ms": 21.48,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 0
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "shed",
+   "method": "hybrid",
+   "rps_offered": 35.0,
+   "seconds": 28.58,
+   "requests": 1000,
+   "wall_s": 28.569,
+   "http_status": {
+    "200": 1000
+   },
+   "served": 1000,
+   "served_rps": 35.0,
+   "goodput_rps": 35.0,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 1000,
+   "non_degraded_200_rps": 35.0,
+   "legacy_served_per_nominal_s": 34.99,
+   "legacy_goodput_per_nominal_s": 34.99,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {},
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 38.06467144750059,
+    "p95": 65.71133787510915,
+    "p99": 92.86267104092984,
+    "max": 113.76374284736812
+   },
+   "latency_served_ms": {
+    "p50": 38.06467144750059,
+    "p95": 65.71133787510915,
+    "p99": 92.86267104092984
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 0,
+    "expired": 0,
+    "served": 1000,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "shed",
+    "ewma_encode_ms": 20.34,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 0
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "shed",
+   "method": "hybrid",
+   "rps_offered": 40.0,
+   "seconds": 25.0,
+   "requests": 1000,
+   "wall_s": 25.16,
+   "http_status": {
+    "200": 849,
+    "503": 151
+   },
+   "served": 849,
+   "served_rps": 33.74,
+   "goodput_rps": 31.88,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 802,
+   "non_degraded_200_rps": 33.74,
+   "legacy_served_per_nominal_s": 33.96,
+   "legacy_goodput_per_nominal_s": 33.96,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {
+    "encoder_saturated": 151
+   },
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 200.90575003996491,
+    "p95": 249.01588002685457,
+    "p99": 297.26653396384785,
+    "max": 392.6097000949085
+   },
+   "latency_served_ms": {
+    "p50": 205.1890001166612,
+    "p95": 251.82668003253636,
+    "p99": 303.7561360467225
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 151,
+    "expired": 0,
+    "served": 849,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "shed",
+    "ewma_encode_ms": 27.96,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 0
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "off",
+   "method": "hybrid",
+   "rps_offered": 10.0,
+   "seconds": 100.0,
+   "requests": 1000,
+   "wall_s": 118.989,
+   "http_status": {
+    "200": 1000
+   },
+   "served": 1000,
+   "served_rps": 8.4,
+   "goodput_rps": 1.83,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 218,
+   "non_degraded_200_rps": 8.4,
+   "legacy_served_per_nominal_s": 10.0,
+   "legacy_goodput_per_nominal_s": 10.0,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {},
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 5643.7778499675915,
+    "p95": 21915.47954498091,
+    "p99": 27697.928263875656,
+    "max": 40897.35610014759
+   },
+   "latency_served_ms": {
+    "p50": 5643.7778499675915,
+    "p95": 21915.47954498091,
+    "p99": 27697.928263875656
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 0,
+    "expired": 0,
+    "served": 1000,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "off",
+    "ewma_encode_ms": 115.56,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 0
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "off",
+   "method": "hybrid",
+   "rps_offered": 20.0,
+   "seconds": 50.0,
+   "requests": 1000,
+   "wall_s": 66.294,
+   "http_status": {
+    "200": 1000
+   },
+   "served": 1000,
+   "served_rps": 15.08,
+   "goodput_rps": 3.41,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 226,
+   "non_degraded_200_rps": 15.08,
+   "legacy_served_per_nominal_s": 20.0,
+   "legacy_goodput_per_nominal_s": 20.0,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {},
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 2752.231200109236,
+    "p95": 13019.872545078395,
+    "p99": 18466.587104182687,
+    "max": 24292.89780021645
+   },
+   "latency_served_ms": {
+    "p50": 2752.231200109236,
+    "p95": 13019.872545078395,
+    "p99": 18466.587104182687
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 0,
+    "expired": 0,
+    "served": 1000,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "off",
+    "ewma_encode_ms": 119.21,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 0
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "off",
+   "method": "hybrid",
+   "rps_offered": 25.0,
+   "seconds": 40.0,
+   "requests": 1000,
+   "wall_s": 46.044,
+   "http_status": {
+    "200": 1000
+   },
+   "served": 1000,
+   "served_rps": 21.72,
+   "goodput_rps": 0.07,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 3,
+   "non_degraded_200_rps": 21.72,
+   "legacy_served_per_nominal_s": 25.0,
+   "legacy_goodput_per_nominal_s": 25.0,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {},
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 6410.988000105135,
+    "p95": 10957.962045178283,
+    "p99": 14509.992318232544,
+    "max": 21748.451200081035
+   },
+   "latency_served_ms": {
+    "p50": 6410.988000105135,
+    "p95": 10957.962045178283,
+    "p99": 14509.992318232544
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 0,
+    "expired": 0,
+    "served": 1000,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "off",
+    "ewma_encode_ms": 43.15,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 0
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "off",
+   "method": "hybrid",
+   "rps_offered": 30.0,
+   "seconds": 33.34,
+   "requests": 1000,
+   "wall_s": 44.289,
+   "http_status": {
+    "200": 1000
+   },
+   "served": 1000,
+   "served_rps": 22.58,
+   "goodput_rps": 0.45,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 20,
+   "non_degraded_200_rps": 22.58,
+   "legacy_served_per_nominal_s": 29.99,
+   "legacy_goodput_per_nominal_s": 29.99,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {},
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 5564.87264984753,
+    "p95": 11687.92770667932,
+    "p99": 14041.595376527399,
+    "max": 23336.051866644993
+   },
+   "latency_served_ms": {
+    "p50": 5564.87264984753,
+    "p95": 11687.92770667932,
+    "p99": 14041.595376527399
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 0,
+    "expired": 0,
+    "served": 1000,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "off",
+    "ewma_encode_ms": 39.59,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 0
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "off",
+   "method": "hybrid",
+   "rps_offered": 35.0,
+   "seconds": 28.58,
+   "requests": 1000,
+   "wall_s": 73.703,
+   "http_status": {
+    "200": 1000
+   },
+   "served": 1000,
+   "served_rps": 13.57,
+   "goodput_rps": 0.15,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 11,
+   "non_degraded_200_rps": 13.57,
+   "legacy_served_per_nominal_s": 34.99,
+   "legacy_goodput_per_nominal_s": 34.99,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {},
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 42644.927728455514,
+    "p95": 46137.42501201341,
+    "p99": 48715.13072372181,
+    "max": 53384.77995689027
+   },
+   "latency_served_ms": {
+    "p50": 42644.927728455514,
+    "p95": 46137.42501201341,
+    "p99": 48715.13072372181
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 0,
+    "expired": 0,
+    "served": 1000,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "off",
+    "ewma_encode_ms": 42.32,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 0
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "off",
+   "method": "hybrid",
+   "rps_offered": 40.0,
+   "seconds": 25.0,
+   "requests": 1000,
+   "wall_s": 51.955,
+   "http_status": {
+    "200": 1000
+   },
+   "served": 1000,
+   "served_rps": 19.25,
+   "goodput_rps": 0.23,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 12,
+   "non_degraded_200_rps": 19.25,
+   "legacy_served_per_nominal_s": 40.0,
+   "legacy_goodput_per_nominal_s": 40.0,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {},
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 18692.669749842025,
+    "p95": 26573.85385503294,
+    "p99": 28891.365994825028,
+    "max": 33752.283999929205
+   },
+   "latency_served_ms": {
+    "p50": 18692.669749842025,
+    "p95": 26573.85385503294,
+    "p99": 28891.365994825028
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 0,
+    "expired": 0,
+    "served": 1000,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "off",
+    "ewma_encode_ms": 40.56,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 0
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "shed",
+   "method": "hybrid",
+   "rps_offered": 10.0,
+   "seconds": 100.0,
+   "requests": 1000,
+   "wall_s": 99.925,
+   "http_status": {
+    "200": 953,
+    "503": 47
+   },
+   "served": 953,
+   "served_rps": 9.54,
+   "goodput_rps": 9.13,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 912,
+   "non_degraded_200_rps": 9.54,
+   "legacy_served_per_nominal_s": 9.53,
+   "legacy_goodput_per_nominal_s": 9.53,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {
+    "encoder_saturated": 47
+   },
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 130.48175000585616,
+    "p95": 238.4519599494524,
+    "p99": 347.6243170164525,
+    "max": 1252.7085000183433
+   },
+   "latency_served_ms": {
+    "p50": 139.84069996513426,
+    "p95": 239.3030398990959,
+    "p99": 349.9798160605134
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 47,
+    "expired": 0,
+    "served": 953,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "shed",
+    "ewma_encode_ms": 15.21,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 1
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "shed",
+   "method": "hybrid",
+   "rps_offered": 20.0,
+   "seconds": 50.0,
+   "requests": 1000,
+   "wall_s": 50.15,
+   "http_status": {
+    "200": 853,
+    "503": 147
+   },
+   "served": 853,
+   "served_rps": 17.01,
+   "goodput_rps": 16.39,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 822,
+   "non_degraded_200_rps": 17.01,
+   "legacy_served_per_nominal_s": 17.06,
+   "legacy_goodput_per_nominal_s": 17.06,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {
+    "encoder_saturated": 147
+   },
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 32.107549835927784,
+    "p95": 229.79555494384837,
+    "p99": 312.7537058806047,
+    "max": 1032.0041999220848
+   },
+   "latency_served_ms": {
+    "p50": 38.924799766391516,
+    "p95": 236.6126799490302,
+    "p99": 322.74440789595275
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 147,
+    "expired": 0,
+    "served": 853,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "shed",
+    "ewma_encode_ms": 110.84,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 1
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "shed",
+   "method": "hybrid",
+   "rps_offered": 25.0,
+   "seconds": 40.0,
+   "requests": 1000,
+   "wall_s": 40.261,
+   "http_status": {
+    "200": 336,
+    "503": 664
+   },
+   "served": 336,
+   "served_rps": 8.35,
+   "goodput_rps": 4.35,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 175,
+   "non_degraded_200_rps": 8.35,
+   "legacy_served_per_nominal_s": 8.4,
+   "legacy_goodput_per_nominal_s": 8.4,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {
+    "encoder_saturated": 664
+   },
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 28.58225000090897,
+    "p95": 286.9163000839762,
+    "p99": 389.3803450185805,
+    "max": 518.9046999439597
+   },
+   "latency_served_ms": {
+    "p50": 247.6821499876678,
+    "p95": 336.6104747983627,
+    "p99": 454.2216849164105
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 664,
+    "expired": 0,
+    "served": 336,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "shed",
+    "ewma_encode_ms": 129.74,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 1
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "shed",
+   "method": "hybrid",
+   "rps_offered": 30.0,
+   "seconds": 33.34,
+   "requests": 1000,
+   "wall_s": 33.478,
+   "http_status": {
+    "200": 274,
+    "503": 726
+   },
+   "served": 274,
+   "served_rps": 8.18,
+   "goodput_rps": 3.52,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 118,
+   "non_degraded_200_rps": 8.18,
+   "legacy_served_per_nominal_s": 8.22,
+   "legacy_goodput_per_nominal_s": 8.22,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {
+    "encoder_saturated": 726
+   },
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 27.28361659683287,
+    "p95": 298.4125448507256,
+    "p99": 474.57453754264844,
+    "max": 912.4638999346644
+   },
+   "latency_served_ms": {
+    "p50": 257.18959979712963,
+    "p95": 372.41516832727905,
+    "p99": 541.0708422050745
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 726,
+    "expired": 0,
+    "served": 274,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "shed",
+    "ewma_encode_ms": 122.08,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 1
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "shed",
+   "method": "hybrid",
+   "rps_offered": 35.0,
+   "seconds": 28.58,
+   "requests": 1000,
+   "wall_s": 28.721,
+   "http_status": {
+    "200": 231,
+    "503": 769
+   },
+   "served": 231,
+   "served_rps": 8.04,
+   "goodput_rps": 2.4,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 69,
+   "non_degraded_200_rps": 8.04,
+   "legacy_served_per_nominal_s": 8.08,
+   "legacy_goodput_per_nominal_s": 8.08,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {
+    "encoder_saturated": 769
+   },
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 25.130642810836434,
+    "p95": 291.8738473323174,
+    "p99": 342.18042815104116,
+    "max": 507.25055718794465
+   },
+   "latency_served_ms": {
+    "p50": 265.20861429162323,
+    "p95": 341.4908644044772,
+    "p99": 489.0503300819544
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 769,
+    "expired": 0,
+    "served": 231,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "shed",
+    "ewma_encode_ms": 115.46,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 1
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "shed",
+   "method": "hybrid",
+   "rps_offered": 40.0,
+   "seconds": 25.0,
+   "requests": 1000,
+   "wall_s": 25.136,
+   "http_status": {
+    "200": 196,
+    "503": 804
+   },
+   "served": 196,
+   "served_rps": 7.8,
+   "goodput_rps": 1.55,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 39,
+   "non_degraded_200_rps": 7.8,
+   "legacy_served_per_nominal_s": 7.84,
+   "legacy_goodput_per_nominal_s": 7.84,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {
+    "encoder_saturated": 804
+   },
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 26.13540005404502,
+    "p95": 303.19732510251924,
+    "p99": 371.14842194831,
+    "max": 627.3870998993516
+   },
+   "latency_served_ms": {
+    "p50": 277.3156000766903,
+    "p95": 371.34094996144995,
+    "p99": 459.73061491968184
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 804,
+    "expired": 0,
+    "served": 196,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "shed",
+    "ewma_encode_ms": 117.15,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 1
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "off",
+   "method": "hybrid",
+   "rps_offered": 10.0,
+   "seconds": 100.0,
+   "requests": 1000,
+   "wall_s": 145.765,
+   "http_status": {
+    "200": 1000
+   },
+   "served": 1000,
+   "served_rps": 6.86,
+   "goodput_rps": 0.09,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 13,
+   "non_degraded_200_rps": 6.86,
+   "legacy_served_per_nominal_s": 10.0,
+   "legacy_goodput_per_nominal_s": 10.0,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {},
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 29357.34185006004,
+    "p95": 47681.28912004175,
+    "p99": 53729.3947030208,
+    "max": 62227.788999909535
+   },
+   "latency_served_ms": {
+    "p50": 29357.34185006004,
+    "p95": 47681.28912004175,
+    "p99": 53729.3947030208
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 0,
+    "expired": 0,
+    "served": 1000,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "off",
+    "ewma_encode_ms": 121.55,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 1
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "off",
+   "method": "hybrid",
+   "rps_offered": 20.0,
+   "seconds": 50.0,
+   "requests": 1000,
+   "wall_s": 135.085,
+   "http_status": {
+    "200": 1000
+   },
+   "served": 1000,
+   "served_rps": 7.4,
+   "goodput_rps": 0.01,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 2,
+   "non_degraded_200_rps": 7.4,
+   "legacy_served_per_nominal_s": 20.0,
+   "legacy_goodput_per_nominal_s": 20.0,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {},
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 46874.100300017744,
+    "p95": 81255.80936514307,
+    "p99": 86868.32302412484,
+    "max": 96116.27860018052
+   },
+   "latency_served_ms": {
+    "p50": 46874.100300017744,
+    "p95": 81255.80936514307,
+    "p99": 86868.32302412484
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 0,
+    "expired": 0,
+    "served": 1000,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "off",
+    "ewma_encode_ms": 124.08,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 1
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "off",
+   "method": "hybrid",
+   "rps_offered": 25.0,
+   "seconds": 40.0,
+   "requests": 1000,
+   "wall_s": 132.643,
+   "http_status": {
+    "200": 1000
+   },
+   "served": 1000,
+   "served_rps": 7.54,
+   "goodput_rps": 0.01,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 1,
+   "non_degraded_200_rps": 7.54,
+   "legacy_served_per_nominal_s": 25.0,
+   "legacy_goodput_per_nominal_s": 25.0,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {},
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 46956.62404992618,
+    "p95": 88327.39276486682,
+    "p99": 94408.9712408022,
+    "max": 103568.85629985482
+   },
+   "latency_served_ms": {
+    "p50": 46956.62404992618,
+    "p95": 88327.39276486682,
+    "p99": 94408.9712408022
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 0,
+    "expired": 0,
+    "served": 1000,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "off",
+    "ewma_encode_ms": 124.23,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 1
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "off",
+   "method": "hybrid",
+   "rps_offered": 30.0,
+   "seconds": 33.34,
+   "requests": 1000,
+   "wall_s": 126.217,
+   "http_status": {
+    "200": 1000
+   },
+   "served": 1000,
+   "served_rps": 7.92,
+   "goodput_rps": 0.01,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 1,
+   "non_degraded_200_rps": 7.92,
+   "legacy_served_per_nominal_s": 29.99,
+   "legacy_goodput_per_nominal_s": 29.99,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {},
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 50496.57676683273,
+    "p95": 90202.94944172492,
+    "p99": 93351.03174061514,
+    "max": 95825.15920000151
+   },
+   "latency_served_ms": {
+    "p50": 50496.57676683273,
+    "p95": 90202.94944172492,
+    "p99": 93351.03174061514
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 0,
+    "expired": 0,
+    "served": 1000,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "off",
+    "ewma_encode_ms": 99.23,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 1
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "off",
+   "method": "hybrid",
+   "rps_offered": 35.0,
+   "seconds": 28.58,
+   "requests": 1000,
+   "wall_s": 105.26,
+   "http_status": {
+    "200": 1000
+   },
+   "served": 1000,
+   "served_rps": 9.5,
+   "goodput_rps": 0.03,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 3,
+   "non_degraded_200_rps": 9.5,
+   "legacy_served_per_nominal_s": 34.99,
+   "legacy_goodput_per_nominal_s": 34.99,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {},
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 39879.89379989449,
+    "p95": 73273.47751115449,
+    "p99": 76596.36859771097,
+    "max": 80487.89792857133
+   },
+   "latency_served_ms": {
+    "p50": 39879.89379989449,
+    "p95": 73273.47751115449,
+    "p99": 76596.36859771097
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 0,
+    "expired": 0,
+    "served": 1000,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "off",
+    "ewma_encode_ms": 108.63,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 1
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "off",
+   "method": "hybrid",
+   "rps_offered": 40.0,
+   "seconds": 25.0,
+   "requests": 1000,
+   "wall_s": 109.437,
+   "http_status": {
+    "200": 1000
+   },
+   "served": 1000,
+   "served_rps": 9.14,
+   "goodput_rps": 0.03,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 3,
+   "non_degraded_200_rps": 9.14,
+   "legacy_served_per_nominal_s": 40.0,
+   "legacy_goodput_per_nominal_s": 40.0,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {},
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 42338.409500196576,
+    "p95": 80505.58614522452,
+    "p99": 84511.99444294907,
+    "max": 88955.45880007558
+   },
+   "latency_served_ms": {
+    "p50": 42338.409500196576,
+    "p95": 80505.58614522452,
+    "p99": 84511.99444294907
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 0,
+    "expired": 0,
+    "served": 1000,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "off",
+    "ewma_encode_ms": 101.0,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 1
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "shed",
+   "method": "hybrid",
+   "rps_offered": 10.0,
+   "seconds": 100.0,
+   "requests": 1000,
+   "wall_s": 99.942,
+   "http_status": {
+    "200": 997,
+    "503": 3
+   },
+   "served": 997,
+   "served_rps": 9.98,
+   "goodput_rps": 9.93,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 992,
+   "non_degraded_200_rps": 9.98,
+   "legacy_served_per_nominal_s": 9.97,
+   "legacy_goodput_per_nominal_s": 9.97,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {
+    "encoder_saturated": 3
+   },
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 38.89704996254295,
+    "p95": 123.35448487428948,
+    "p99": 214.00659406790507,
+    "max": 281.03519999422133
+   },
+   "latency_served_ms": {
+    "p50": 39.01070007123053,
+    "p95": 123.37723989039658,
+    "p99": 214.10587606951583
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 3,
+    "expired": 0,
+    "served": 997,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "shed",
+    "ewma_encode_ms": 18.14,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 2
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "shed",
+   "method": "hybrid",
+   "rps_offered": 20.0,
+   "seconds": 50.0,
+   "requests": 1000,
+   "wall_s": 50.011,
+   "http_status": {
+    "200": 1000
+   },
+   "served": 1000,
+   "served_rps": 20.0,
+   "goodput_rps": 20.0,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 1000,
+   "non_degraded_200_rps": 20.0,
+   "legacy_served_per_nominal_s": 20.0,
+   "legacy_goodput_per_nominal_s": 20.0,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {},
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 35.768449888564646,
+    "p95": 52.195885009132326,
+    "p99": 61.90063297050074,
+    "max": 70.48600004054606
+   },
+   "latency_served_ms": {
+    "p50": 35.768449888564646,
+    "p95": 52.195885009132326,
+    "p99": 61.90063297050074
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 0,
+    "expired": 0,
+    "served": 1000,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "shed",
+    "ewma_encode_ms": 19.09,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 2
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "shed",
+   "method": "hybrid",
+   "rps_offered": 25.0,
+   "seconds": 40.0,
+   "requests": 1000,
+   "wall_s": 39.999,
+   "http_status": {
+    "200": 995,
+    "503": 5
+   },
+   "served": 995,
+   "served_rps": 24.88,
+   "goodput_rps": 24.58,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 983,
+   "non_degraded_200_rps": 24.88,
+   "legacy_served_per_nominal_s": 24.88,
+   "legacy_goodput_per_nominal_s": 24.88,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {
+    "encoder_saturated": 5
+   },
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 35.34445003606379,
+    "p95": 61.96191984927282,
+    "p99": 426.5197137603535,
+    "max": 592.5755000207573
+   },
+   "latency_served_ms": {
+    "p50": 35.27059988118708,
+    "p95": 61.659420002251856,
+    "p99": 427.2742837667457
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 5,
+    "expired": 0,
+    "served": 995,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "shed",
+    "ewma_encode_ms": 17.82,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 2
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "shed",
+   "method": "hybrid",
+   "rps_offered": 30.0,
+   "seconds": 33.34,
+   "requests": 1000,
+   "wall_s": 33.514,
+   "http_status": {
+    "200": 715,
+    "503": 285
+   },
+   "served": 715,
+   "served_rps": 21.33,
+   "goodput_rps": 17.37,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 582,
+   "non_degraded_200_rps": 21.33,
+   "legacy_served_per_nominal_s": 21.45,
+   "legacy_goodput_per_nominal_s": 21.45,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {
+    "encoder_saturated": 285
+   },
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 32.79883333016187,
+    "p95": 289.85869649332017,
+    "p99": 382.3439697758293,
+    "max": 761.782533256337
+   },
+   "latency_served_ms": {
+    "p50": 40.494733257219195,
+    "p95": 303.9803698426112,
+    "p99": 405.5540259182454
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 285,
+    "expired": 0,
+    "served": 715,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "shed",
+    "ewma_encode_ms": 84.21,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 2
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "shed",
+   "method": "hybrid",
+   "rps_offered": 35.0,
+   "seconds": 28.58,
+   "requests": 1000,
+   "wall_s": 28.722,
+   "http_status": {
+    "200": 287,
+    "503": 713
+   },
+   "served": 287,
+   "served_rps": 9.99,
+   "goodput_rps": 2.12,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 61,
+   "non_degraded_200_rps": 9.99,
+   "legacy_served_per_nominal_s": 10.04,
+   "legacy_goodput_per_nominal_s": 10.04,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {
+    "encoder_saturated": 713
+   },
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 24.900199961848557,
+    "p95": 337.6344326650724,
+    "p99": 431.03733142605046,
+    "max": 711.1694570630789
+   },
+   "latency_served_ms": {
+    "p50": 292.45308553799987,
+    "p95": 405.1890499657019,
+    "p99": 536.1866531427946
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 713,
+    "expired": 0,
+    "served": 287,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "shed",
+    "ewma_encode_ms": 106.91,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 2
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "shed",
+   "method": "hybrid",
+   "rps_offered": 40.0,
+   "seconds": 25.0,
+   "requests": 1000,
+   "wall_s": 25.236,
+   "http_status": {
+    "200": 253,
+    "503": 747
+   },
+   "served": 253,
+   "served_rps": 10.03,
+   "goodput_rps": 3.01,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 76,
+   "non_degraded_200_rps": 10.03,
+   "legacy_served_per_nominal_s": 10.12,
+   "legacy_goodput_per_nominal_s": 10.12,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {
+    "encoder_saturated": 747
+   },
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 27.45519985910505,
+    "p95": 331.82985985185945,
+    "p99": 382.00598697178066,
+    "max": 556.9546998012811
+   },
+   "latency_served_ms": {
+    "p50": 292.0262997504324,
+    "p95": 379.5011999551207,
+    "p99": 515.3662838321177
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 747,
+    "expired": 0,
+    "served": 253,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "shed",
+    "ewma_encode_ms": 93.48,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 2
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "off",
+   "method": "hybrid",
+   "rps_offered": 10.0,
+   "seconds": 100.0,
+   "requests": 1000,
+   "wall_s": 107.506,
+   "http_status": {
+    "200": 1000
+   },
+   "served": 1000,
+   "served_rps": 9.3,
+   "goodput_rps": 0.29,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 31,
+   "non_degraded_200_rps": 9.3,
+   "legacy_served_per_nominal_s": 10.0,
+   "legacy_goodput_per_nominal_s": 10.0,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {},
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 2762.926699826494,
+    "p95": 11489.54722995404,
+    "p99": 17100.743307804216,
+    "max": 23021.987499902025
+   },
+   "latency_served_ms": {
+    "p50": 2762.926699826494,
+    "p95": 11489.54722995404,
+    "p99": 17100.743307804216
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 0,
+    "expired": 0,
+    "served": 1000,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "off",
+    "ewma_encode_ms": 107.43,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 2
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "off",
+   "method": "hybrid",
+   "rps_offered": 20.0,
+   "seconds": 50.0,
+   "requests": 1000,
+   "wall_s": 87.082,
+   "http_status": {
+    "200": 1000
+   },
+   "served": 1000,
+   "served_rps": 11.48,
+   "goodput_rps": 0.02,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 2,
+   "non_degraded_200_rps": 11.48,
+   "legacy_served_per_nominal_s": 20.0,
+   "legacy_goodput_per_nominal_s": 20.0,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {},
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 28173.983150045387,
+    "p95": 42143.90225009993,
+    "p99": 45841.9958550646,
+    "max": 53630.58840017766
+   },
+   "latency_served_ms": {
+    "p50": 28173.983150045387,
+    "p95": 42143.90225009993,
+    "p99": 45841.9958550646
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 0,
+    "expired": 0,
+    "served": 1000,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "off",
+    "ewma_encode_ms": 27.98,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 2
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "off",
+   "method": "hybrid",
+   "rps_offered": 25.0,
+   "seconds": 40.0,
+   "requests": 1000,
+   "wall_s": 68.844,
+   "http_status": {
+    "200": 1000
+   },
+   "served": 1000,
+   "served_rps": 14.53,
+   "goodput_rps": 4.21,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 290,
+   "non_degraded_200_rps": 14.53,
+   "legacy_served_per_nominal_s": 25.0,
+   "legacy_goodput_per_nominal_s": 25.0,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {},
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 2306.8610997870564,
+    "p95": 30907.49641507864,
+    "p99": 34301.02459280286,
+    "max": 37443.25879984535
+   },
+   "latency_served_ms": {
+    "p50": 2306.8610997870564,
+    "p95": 30907.49641507864,
+    "p99": 34301.02459280286
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 0,
+    "expired": 0,
+    "served": 1000,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "off",
+    "ewma_encode_ms": 26.19,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 2
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "off",
+   "method": "hybrid",
+   "rps_offered": 30.0,
+   "seconds": 33.34,
+   "requests": 1000,
+   "wall_s": 63.635,
+   "http_status": {
+    "200": 1000
+   },
+   "served": 1000,
+   "served_rps": 15.71,
+   "goodput_rps": 4.57,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 291,
+   "non_degraded_200_rps": 15.71,
+   "legacy_served_per_nominal_s": 29.99,
+   "legacy_goodput_per_nominal_s": 29.99,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {},
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 2746.7455500736833,
+    "p95": 26935.504673409738,
+    "p99": 31253.47391308285,
+    "max": 39475.19273334183
+   },
+   "latency_served_ms": {
+    "p50": 2746.7455500736833,
+    "p95": 26935.504673409738,
+    "p99": 31253.47391308285
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 0,
+    "expired": 0,
+    "served": 1000,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "off",
+    "ewma_encode_ms": 98.37,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 2
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "off",
+   "method": "hybrid",
+   "rps_offered": 35.0,
+   "seconds": 28.58,
+   "requests": 1000,
+   "wall_s": 79.82,
+   "http_status": {
+    "200": 1000
+   },
+   "served": 1000,
+   "served_rps": 12.53,
+   "goodput_rps": 0.03,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 2,
+   "non_degraded_200_rps": 12.53,
+   "legacy_served_per_nominal_s": 34.99,
+   "legacy_goodput_per_nominal_s": 34.99,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {},
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 33523.80435005762,
+    "p95": 47793.588441610336,
+    "p99": 52059.44911829196,
+    "max": 55533.305200049654
+   },
+   "latency_served_ms": {
+    "p50": 33523.80435005762,
+    "p95": 47793.588441610336,
+    "p99": 52059.44911829196
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 0,
+    "expired": 0,
+    "served": 1000,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "off",
+    "ewma_encode_ms": 96.91,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 2
+  },
+  {
+   "simulated": false,
+   "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "logical_cores": 16,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "embedder": "bge",
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "torch_num_threads": 0,
+    "encoder_workers": 1
+   },
+   "embedder": "bge",
+   "sim_ms": null,
+   "sim_cores": null,
+   "policy": "off",
+   "method": "hybrid",
+   "rps_offered": 40.0,
+   "seconds": 25.0,
+   "requests": 1000,
+   "wall_s": 96.144,
+   "http_status": {
+    "200": 1000
+   },
+   "served": 1000,
+   "served_rps": 10.4,
+   "goodput_rps": 0.02,
+   "goodput_deadline_ms": 250.0,
+   "good_250_count": 2,
+   "non_degraded_200_rps": 10.4,
+   "legacy_served_per_nominal_s": 40.0,
+   "legacy_goodput_per_nominal_s": 40.0,
+   "degraded": 0,
+   "shed_or_degrade_reasons": {},
+   "mismatched_ids_or_sessions": 0,
+   "latency_all_ms": {
+    "p50": 43206.08955004718,
+    "p95": 71373.34501504665,
+    "p99": 73194.19699112885,
+    "max": 77589.65480001643
+   },
+   "latency_served_ms": {
+    "p50": 43206.08955004718,
+    "p95": 71373.34501504665,
+    "p99": 73194.19699112885
+   },
+   "samples": 1000,
+   "p99_reliable": true,
+   "encoder": {
+    "admitted": 0,
+    "shed": 0,
+    "expired": 0,
+    "served": 1000,
+    "workers": 1,
+    "queue_max": 1024,
+    "policy": "off",
+    "ewma_encode_ms": 27.47,
+    "max_wait_ms": 200.0
+   },
+   "vector_cache": {
+    "hits": 0,
+    "misses": 1000
+   },
+   "write_rps": 0,
+   "writes_in_window": 0,
+   "freshness_under_load": {
+    "n_writes": 0,
+    "index_lag_ms": null,
+    "probe_delay_ms": 0.0,
+    "found_with_buffer": null,
+    "found_without_buffer": null,
+    "n_probes": 0
+   },
+   "repeat": 2
+  }
+ ],
+ "medians": [
+  {
+   "policy": "shed",
+   "rps_offered": 10.0,
+   "n_repeats": 3,
+   "median_wall_s": 99.94,
+   "median_requests": 1000.0,
+   "median_200": 997.0,
+   "median_503": 3.0,
+   "median_errors": 0.0,
+   "median_degraded": 0.0,
+   "median_served_rps": 9.98,
+   "median_goodput_rps": 9.93,
+   "median_legacy_served_per_nominal_s": 9.97,
+   "median_all_p50_ms": 38.9,
+   "median_all_p95_ms": 123.35,
+   "median_all_p99_ms": 214.01,
+   "median_all_max_ms": 281.04,
+   "median_srv_p50_ms": 39.01,
+   "median_srv_p99_ms": 214.11,
+   "median_shed": 3.0,
+   "median_expired": 0.0
+  },
+  {
+   "policy": "shed",
+   "rps_offered": 20.0,
+   "n_repeats": 3,
+   "median_wall_s": 50.01,
+   "median_requests": 1000.0,
+   "median_200": 1000.0,
+   "median_503": 0.0,
+   "median_errors": 0.0,
+   "median_degraded": 0.0,
+   "median_served_rps": 20.0,
+   "median_goodput_rps": 20.0,
+   "median_legacy_served_per_nominal_s": 20.0,
+   "median_all_p50_ms": 32.12,
+   "median_all_p95_ms": 58.1,
+   "median_all_p99_ms": 68.22,
+   "median_all_max_ms": 124.86,
+   "median_srv_p50_ms": 35.77,
+   "median_srv_p99_ms": 68.22,
+   "median_shed": 0.0,
+   "median_expired": 0.0
+  },
+  {
+   "policy": "shed",
+   "rps_offered": 25.0,
+   "n_repeats": 3,
+   "median_wall_s": 40.0,
+   "median_requests": 1000.0,
+   "median_200": 995.0,
+   "median_503": 5.0,
+   "median_errors": 0.0,
+   "median_degraded": 0.0,
+   "median_served_rps": 24.88,
+   "median_goodput_rps": 24.58,
+   "median_legacy_served_per_nominal_s": 24.88,
+   "median_all_p50_ms": 31.92,
+   "median_all_p95_ms": 61.96,
+   "median_all_p99_ms": 389.38,
+   "median_all_max_ms": 518.9,
+   "median_srv_p50_ms": 35.27,
+   "median_srv_p99_ms": 427.27,
+   "median_shed": 5.0,
+   "median_expired": 0.0
+  },
+  {
+   "policy": "shed",
+   "rps_offered": 30.0,
+   "n_repeats": 3,
+   "median_wall_s": 33.48,
+   "median_requests": 1000.0,
+   "median_200": 715.0,
+   "median_503": 285.0,
+   "median_errors": 0.0,
+   "median_degraded": 0.0,
+   "median_served_rps": 21.33,
+   "median_goodput_rps": 17.37,
+   "median_legacy_served_per_nominal_s": 21.45,
+   "median_all_p50_ms": 31.07,
+   "median_all_p95_ms": 289.86,
+   "median_all_p99_ms": 382.34,
+   "median_all_max_ms": 761.78,
+   "median_srv_p50_ms": 40.49,
+   "median_srv_p99_ms": 405.55,
+   "median_shed": 285.0,
+   "median_expired": 0.0
+  },
+  {
+   "policy": "shed",
+   "rps_offered": 35.0,
+   "n_repeats": 3,
+   "median_wall_s": 28.72,
+   "median_requests": 1000.0,
+   "median_200": 287.0,
+   "median_503": 713.0,
+   "median_errors": 0.0,
+   "median_degraded": 0.0,
+   "median_served_rps": 9.99,
+   "median_goodput_rps": 2.4,
+   "median_legacy_served_per_nominal_s": 10.04,
+   "median_all_p50_ms": 25.13,
+   "median_all_p95_ms": 291.87,
+   "median_all_p99_ms": 342.18,
+   "median_all_max_ms": 507.25,
+   "median_srv_p50_ms": 265.21,
+   "median_srv_p99_ms": 489.05,
+   "median_shed": 713.0,
+   "median_expired": 0.0
+  },
+  {
+   "policy": "shed",
+   "rps_offered": 40.0,
+   "n_repeats": 3,
+   "median_wall_s": 25.16,
+   "median_requests": 1000.0,
+   "median_200": 253.0,
+   "median_503": 747.0,
+   "median_errors": 0.0,
+   "median_degraded": 0.0,
+   "median_served_rps": 10.03,
+   "median_goodput_rps": 3.01,
+   "median_legacy_served_per_nominal_s": 10.12,
+   "median_all_p50_ms": 27.46,
+   "median_all_p95_ms": 303.2,
+   "median_all_p99_ms": 371.15,
+   "median_all_max_ms": 556.95,
+   "median_srv_p50_ms": 277.32,
+   "median_srv_p99_ms": 459.73,
+   "median_shed": 747.0,
+   "median_expired": 0.0
+  },
+  {
+   "policy": "off",
+   "rps_offered": 10.0,
+   "n_repeats": 3,
+   "median_wall_s": 118.99,
+   "median_requests": 1000.0,
+   "median_200": 1000.0,
+   "median_503": 0.0,
+   "median_errors": 0.0,
+   "median_degraded": 0.0,
+   "median_served_rps": 8.4,
+   "median_goodput_rps": 0.29,
+   "median_legacy_served_per_nominal_s": 10.0,
+   "median_all_p50_ms": 5643.78,
+   "median_all_p95_ms": 21915.48,
+   "median_all_p99_ms": 27697.93,
+   "median_all_max_ms": 40897.36,
+   "median_srv_p50_ms": 5643.78,
+   "median_srv_p99_ms": 27697.93,
+   "median_shed": 0.0,
+   "median_expired": 0.0
+  },
+  {
+   "policy": "off",
+   "rps_offered": 20.0,
+   "n_repeats": 3,
+   "median_wall_s": 87.08,
+   "median_requests": 1000.0,
+   "median_200": 1000.0,
+   "median_503": 0.0,
+   "median_errors": 0.0,
+   "median_degraded": 0.0,
+   "median_served_rps": 11.48,
+   "median_goodput_rps": 0.02,
+   "median_legacy_served_per_nominal_s": 20.0,
+   "median_all_p50_ms": 28173.98,
+   "median_all_p95_ms": 42143.9,
+   "median_all_p99_ms": 45842.0,
+   "median_all_max_ms": 53630.59,
+   "median_srv_p50_ms": 28173.98,
+   "median_srv_p99_ms": 45842.0,
+   "median_shed": 0.0,
+   "median_expired": 0.0
+  },
+  {
+   "policy": "off",
+   "rps_offered": 25.0,
+   "n_repeats": 3,
+   "median_wall_s": 68.84,
+   "median_requests": 1000.0,
+   "median_200": 1000.0,
+   "median_503": 0.0,
+   "median_errors": 0.0,
+   "median_degraded": 0.0,
+   "median_served_rps": 14.53,
+   "median_goodput_rps": 0.07,
+   "median_legacy_served_per_nominal_s": 25.0,
+   "median_all_p50_ms": 6410.99,
+   "median_all_p95_ms": 30907.5,
+   "median_all_p99_ms": 34301.02,
+   "median_all_max_ms": 37443.26,
+   "median_srv_p50_ms": 6410.99,
+   "median_srv_p99_ms": 34301.02,
+   "median_shed": 0.0,
+   "median_expired": 0.0
+  },
+  {
+   "policy": "off",
+   "rps_offered": 30.0,
+   "n_repeats": 3,
+   "median_wall_s": 63.63,
+   "median_requests": 1000.0,
+   "median_200": 1000.0,
+   "median_503": 0.0,
+   "median_errors": 0.0,
+   "median_degraded": 0.0,
+   "median_served_rps": 15.71,
+   "median_goodput_rps": 0.45,
+   "median_legacy_served_per_nominal_s": 29.99,
+   "median_all_p50_ms": 5564.87,
+   "median_all_p95_ms": 26935.5,
+   "median_all_p99_ms": 31253.47,
+   "median_all_max_ms": 39475.19,
+   "median_srv_p50_ms": 5564.87,
+   "median_srv_p99_ms": 31253.47,
+   "median_shed": 0.0,
+   "median_expired": 0.0
+  },
+  {
+   "policy": "off",
+   "rps_offered": 35.0,
+   "n_repeats": 3,
+   "median_wall_s": 79.82,
+   "median_requests": 1000.0,
+   "median_200": 1000.0,
+   "median_503": 0.0,
+   "median_errors": 0.0,
+   "median_degraded": 0.0,
+   "median_served_rps": 12.53,
+   "median_goodput_rps": 0.03,
+   "median_legacy_served_per_nominal_s": 34.99,
+   "median_all_p50_ms": 39879.89,
+   "median_all_p95_ms": 47793.59,
+   "median_all_p99_ms": 52059.45,
+   "median_all_max_ms": 55533.31,
+   "median_srv_p50_ms": 39879.89,
+   "median_srv_p99_ms": 52059.45,
+   "median_shed": 0.0,
+   "median_expired": 0.0
+  },
+  {
+   "policy": "off",
+   "rps_offered": 40.0,
+   "n_repeats": 3,
+   "median_wall_s": 96.14,
+   "median_requests": 1000.0,
+   "median_200": 1000.0,
+   "median_503": 0.0,
+   "median_errors": 0.0,
+   "median_degraded": 0.0,
+   "median_served_rps": 10.4,
+   "median_goodput_rps": 0.03,
+   "median_legacy_served_per_nominal_s": 40.0,
+   "median_all_p50_ms": 42338.41,
+   "median_all_p95_ms": 71373.35,
+   "median_all_p99_ms": 73194.2,
+   "median_all_max_ms": 77589.65,
+   "median_srv_p50_ms": 42338.41,
+   "median_srv_p99_ms": 73194.2,
+   "median_shed": 0.0,
+   "median_expired": 0.0
+  }
+ ]
+}

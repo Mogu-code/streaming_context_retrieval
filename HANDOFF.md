@@ -1,121 +1,103 @@
 # HANDOFF (for the next AI/human coding session)
 
-_Version v0.2 · updated 13 Dec 2026 · developed in a Linux sandbox (Py 3.12); verified by the team on Windows 11 / Python 3.11 with bge-small-en-v1.5._
+_Version v0.3 (`v03-verify`, branched from `origin/feature/v03-stage-e` at `23041bf`) · updated 29 Dec 2026._
+_Verification machine: `13th Gen Intel(R) Core(TM) i7-13620H` (16 logical cores), `Windows-10-10.0.26300-SP0`, Python `3.11.9`, `BAAI/bge-small-en-v1.5`, `TORCH_NUM_THREADS=0`, `ENCODER_WORKERS=1`._
 
 ## 0. Read this first
-* This repo is a **working baseline + evaluation toolkit**. No latency-target, scalability, answer-quality or novelty claim has been demonstrated. Datasets are small (<= 663 messages per session) and the sequential sets have 6 queries each.
-* v0.2 merges: our v0.1 repo, the "v7" architecture PDF (adopted selectively, see `docs/V7_GAP_ANALYSIS.md`), and a teammate's add-on (datasets, LoCoMo converter, novelty notes). **Her modified `app/` (ladder, `use_buffer`, REVIEW.md, "48 passed") was never provided**, so it was not inspected. Choose ONE repo as source of truth and port what is missing (section 7).
-* Literature: most single ideas (freshness lag, stale rate, contamination, supersession, tiering, partial-query retrieval) already exist. The novelty table in `docs/NOVELTY_CHECKLIST.md` is a lead list, not a finished review. Read it before writing any novelty sentence.
+* This repo is a **working baseline + overload-controlled system + evaluation toolkit**. No paper-level novelty claim or production-scale (multi-node/GPU/real-HTTP k6) claim has been demonstrated. Datasets are small (`<= 663` messages per session; sequential sets have 6 queries each).
+* Branch lineage:
+  * `main` (`f3af7b5`) = v0.1 + v0.2 (`294331f`, already merged) + v0.2 `bge` eval results (`locomo1/2` merged, `load_bge_*`).
+  * `origin/feature/v03-stage-e` (`23041bf`, Adwika) = `main` + 1 commit implementing v0.3 overload control, WAL/FTS5 `skey`, UTC pushed-down filters, `EMBED_CONTEXT`, weighted RRF, vector cache, and reworked load harness.
+  * `v03-verify` = `origin/feature/v03-stage-e` + Task 2 throughput-reporting fix, Task 3 atomic cache get-or-encode + `overload.py` lock/accounting fixes, Task 4 feature tests, Task 5 real `bge` LoCoMo study, Task 6 real `bge` load sweep, and updated docs.
+* Do **not** commit `locomo10.json` or `evaluation/datasets/locomo_conv*.json`. Always label `EMBEDDER=sim` results as **simulated**.
 
-## 1. Verification status (what was actually run)
-| Item | Result | Where |
+## 1. Verification status (what was actually run on `v03-verify`)
+| Item | Result | Notes |
 |---|---|---|
-| `pytest`, 25 tests, `EMBEDDER=hash` | 25 passed (~9 s) | sandbox + team Windows |
-| `pytest`, 25 tests, `EMBEDDER=bge` | 25 passed (~71 s, mostly model load) | team Windows, Py 3.11 |
-| `run_eval.py` (smoke, sequential x3, LoCoMo conv0-2), `freshness_test.py`, `load_test.py` with bge | ran; JSON in `evaluation/results/` | team Windows |
-| `demo/demo.py` | ran (hash, sandbox) | sandbox |
-| OpenAI/Anthropic providers, cross-encoder reranker | written, **never executed** | none |
-| ONNX INT8 encoder, hot tier, partial-query retrieval, answer-level (LLM) eval, LongMemEval | not built | none |
+| `pytest -q` (`EMBEDDER=hash`) on unmodified `feature/v03-stage-e` | **36 passed** in 24.06s | baseline |
+| `pytest -q` (`EMBEDDER=bge`, offline) on unmodified `feature/v03-stage-e` | **1 failed, 35 passed** in 225.53s | `tests/test_concurrency.py::test_parallel_assistants_and_session_isolation` hit HTTP `503` (`KeyError: 'query_id'`) under `OVERLOAD_POLICY=shed` |
+| `pytest -q` (`EMBEDDER=hash`) on `v03-verify` | **50 passed** in 11.55s | +14 new tests (`test_load_reporting.py`, `test_cache_race.py`, `test_v03_features.py`) |
+| `run_v03_locomo_study.py` (`EMBEDDER=bge`, `k=5`, `strict` + `covered`, 383q) | ran (`exit 0`) | `evaluation/results/v03_locomo_bge_study.json` |
+| `run_v03_bge_load_sweep.py` (`EMBEDDER=bge`, `shed` vs `off`, 36 runs) | ran (`exit 0`, 45m42s) | `evaluation/results/v03_bge_load_sweep.json` |
+| `overload_sweep_sim_*.json` (from `feature/v03-stage-e`) | **SIMULATED** (`--embedder sim --sim-ms 25`) | uses old nominal-seconds `goodput_rps` / `served_rps` — do not quote `off` throughput from those files |
+| OpenAI/Anthropic providers, cross-encoder reranker, ONNX INT8, Qdrant server, k6/wrk2 | not run / not built | — |
 
-## 2. What exists (v0.2)
-Everything in v0.1: REST + WebSocket ingestion, idempotent incremental indexing, retries, crash resume, dense / sparse / hybrid (RRF) retrieval, contextualizer, aggregator, extractive RAG, metrics, cache, parallel-assistant isolation.
-Added in v0.2: stop-word-free FTS query; `covered_message_ids` on merged chunks; `recent` baseline reads raw latest messages (zero index lag); cache key includes a session version; read-your-writes buffer (keyword + dense); per-session watermark; `supersedes` / `validity` (`include`, `prefer_current`, `current_only`); tombstone DELETE (also cleans merged chunks); `method=ladder` (deadlines, conditional rerank); optional router (`chat_mode`); stale@k and covered/strict scoring; freshness experiment; open-loop load test; LoCoMo + sequential dataset converters; `.env` loading; embedder singleton cache.
-Details: `docs/CHANGELOG.md`, `docs/ARCHITECTURE.md`. Deferred from v7 (no evidence yet): hot/warm tiers, partial-query retrieval, vLLM, trust classes, outbox, ONNX INT8.
+## 2. What exists (v0.3 vs v0.2)
+* **v0.2 baseline (in `main`):** REST + WebSocket ingestion, idempotent incremental indexing, retries, crash resume, dense/sparse/hybrid (RRF), read-your-writes buffer (keyword + dense), per-session watermark, `supersedes` / `validity`, tombstone `DELETE`, deadline `method=ladder`, optional router (`chat_mode`), `covered_message_ids`, stop-word-free FTS query, LoCoMo/sequential converters, freshness + load scripts.
+* **v0.3 (`feature/v03-stage-e` + `v03-verify`):**
+  * **Overload control (`app/core/overload.py`):** `EncoderService` (bounded `ThreadPoolExecutor(ENCODER_WORKERS)`, EWMA delay-based admission control, `ENCODER_QUEUE_MAX` backstop, pre-execution `Expired` skipping), `PriorityGate` (queries > ingest), `ArrivalClockMiddleware` (`t_arrival` stamped at ASGI entry), HTTP `503` + `Retry-After` for `dense`/`hybrid` and lexical-only degradation for `ladder`.
+  * **Atomic vector cache (`v03-verify`):** single-pass `lookup_cached_vectors()` / `fill_missing_vectors()` + `EncoderService.encode_query_and_docs()` — hits return already-fetched vectors (counted once, zero eviction gap); misses always go through `run_query()`. `ewma_s`, `expired`, `served`, and `stats()` guarded by `self._lock`; `served` counts successes only.
+  * **Storage & filters:** SQLite WAL + per-thread reader connections, indexed FTS5 `skey`, `(session_id, status)` index, UTC epoch `ts` + pushed-down filters (`app/retrieval/filters.py`), schema migration `_migrate` from v0.2, embedder-signature guard in `meta`, optional `QDRANT_URL`, deleted `message_id` reuse rejected.
+  * **Retrieval & ingestion:** `EMBED_CONTEXT` (vector gets previous N turns; chunk content/coverage stay per-message), weighted RRF (`RRF_WEIGHT_*` + per-request `rrf_weights`), `RETRY_FAILED_ON_START`, `WS_MAX_MESSAGE_BYTES`, lazy `app` export, non-blocking worker retry backoff, chunker split-order and merged-tail fixes.
+  * **Eval harness fixes (`v03-verify`):** `served_rps` and `goodput_rps` (HTTP 200, non-degraded, `<= 250 ms` from scheduled time) divide by actual `wall_s`; legacy nominal-seconds figures preserved as `legacy_*_per_nominal_s`.
 
-## 3. Results (bge-small, CPU, unless stated). JSON in `evaluation/results/`
+## 3. Verified results (`BAAI/bge-small-en-v1.5`, CPU)
 
-### 3.1 LoCoMo, 3 conversations (150 / 81 / 152 queries = 383), Recall@5
-| chunking | sparse | dense | hybrid |
-|---|---|---|---|
-| message | 0.46 / 0.54 / 0.51 | 0.32 / 0.26 / 0.29 | 0.45 / 0.42 / 0.44 |
-| merged  | 0.71 / 0.74 / 0.71 | 0.66 / 0.67 / 0.69 | 0.75 / 0.78 / 0.76 |
+### 3.1 LoCoMo `conv0/1/2` (383 queries, `k=5`, `strict` scoring, 2,000 bootstrap resamples) — `evaluation/results/v03_locomo_bge_study.json`
+| Config | Method | Recall@5 [95% CI] | MRR | NDCG@5 [95% CI] | Mean tokens |
+|---|---|---|---:|---|---:|
+| `msg_ctx0` | sparse | 0.501 [0.452, 0.548] | 0.408 | 0.417 [0.373, 0.461] | 225.4 |
+| `msg_ctx0` | dense | 0.297 [0.250, 0.340] | 0.198 | 0.217 [0.181, 0.251] | 199.5 |
+| `msg_ctx0` | hybrid | 0.438 [0.392, 0.485] | 0.322 | 0.342 [0.303, 0.381] | 212.0 |
+| **`msg_ctx1`** | dense | **0.488** [0.439, 0.533] | 0.340 | 0.361 [0.322, 0.398] | 221.9 |
+| **`msg_ctx1`** | hybrid | **0.575** [0.526, 0.620] | **0.420** | **0.441** [0.400, 0.480] | **230.1** |
+| **`msg_ctx2`** | dense | 0.422 [0.376, 0.470] | 0.265 | 0.295 [0.260, 0.331] | 223.1 |
+| **`msg_ctx2`** | hybrid | **0.584** [0.537, 0.627] | 0.399 | 0.428 [0.390, 0.465] | **233.4** |
+| `msg_ctx3` | dense | 0.298 [0.253, 0.342] | 0.160 | 0.188 [0.158, 0.219] | 216.3 |
+| `msg_ctx3` | hybrid | 0.530 [0.482, 0.576] | 0.337 | 0.375 [0.337, 0.412] | 229.7 |
+| `merged_w3` | sparse | 0.614 [0.566, 0.661] | 0.381 | 0.425 [0.388, 0.462] | 618.1 |
+| `merged_w3` | dense | 0.425 [0.378, 0.472] | 0.267 | 0.297 [0.263, 0.333] | 608.4 |
+| `merged_w3` | hybrid | 0.547 [0.501, 0.596] | 0.342 | 0.382 [0.345, 0.419] | **614.0** |
 
-* One chunk per message: sparse beats dense in all three conversations; hybrid sits between them. The hash-embedder runs (`locomo*_hash.json`) show the same weakness (dense 0.19 / 0.30), so it is chunk granularity, not only the encoder.
-* Merged chunks: dense roughly doubles; hybrid is best by ~0.04-0.05 over sparse (significance not tested; MRR agrees).
-* **Caveat:** a merged chunk covers up to 3 messages and `covered` scoring counts any hit, so part of the gain is lenient scoring (precision rises only 0.10 -> 0.17). An equal-message-budget comparison is required before claiming merged chunking helps. `strict` scoring equals `covered` on message chunking (sanity check, no new information).
-* Ladder equals hybrid in accuracy on every dataset.
+* **Key finding:** `EMBED_CONTEXT=1` beats `msg_ctx0` by **`+0.137 [+0.099, +0.175]`** hybrid Recall@5 and **`+0.099 [+0.070, +0.127]`** NDCG@5 (dense **`+0.191 [+0.142, +0.237]`**), at **230.1 tokens** — versus `merged_w3` at **614.0 tokens** (2.7× more tokens) and statistically non-significant strict NDCG@5 gain (`+0.039 [-0.004, +0.086]`). `msg_ctx3` dilutes dense back to `0.298`.
+* Reference (`covered` scoring, hybrid): `msg_ctx0` `0.438`, `msg_ctx1` `0.575`, `msg_ctx2` `0.584`, `merged_w3` `0.758` (lenient coverage explains most of the apparent merged gain).
+* **RRF weight tuning (tuned on `conv0`, held-out `conv1+conv2` = 233q, `strict`):**
+  * `msg_ctx0`: best `dense=0.25, sparse=1.0` → held-out R@5 `0.435 → 0.489` (`+0.055 [+0.024, +0.090]`), NDCG@5 `+0.058 [+0.038, +0.079]`.
+  * `msg_ctx2`: best `dense=1.0, sparse=1.0` (unweighted RRF already optimal on `conv0`; held-out `0.611`).
+  * `merged_w3`: best `dense=0.25, sparse=1.0` → held-out R@5 `0.524 → 0.587` (`+0.063 [+0.034, +0.097]`), NDCG@5 `+0.046 [+0.025, +0.067]`.
+  * *Gap:* `msg_ctx1` was not included in the RRF tuning grid.
 
-### 3.2 Stale-answer metric
-`validity=include`: stale@k = 1.00 for every method (sequential_filler40). `prefer_current`: 0.00 there. `prefer_current` demotes rather than drops, so stale items can still appear when the candidate set is small (filler0: sparse stale 1.00). Supersession labels are oracle-provided: this shows the mechanism, not automatic detection. Including stale items also lowers recall slightly (dense 0.69 -> 0.64).
+### 3.2 Real `bge` load sweep (`method=hybrid`, 3 repeats, `>=1000` samples/point, `write_rps=0`) — `evaluation/results/v03_bge_load_sweep.json`
+Baseline single-query encode time (40 trials after 5 warm-up): **`mean = 13.649 ms` (`p50 = 13.600 ms`, `p95 = 14.584 ms`, `p99 = 15.794 ms`)** → encode-only theoretical ceiling **`73.3 rps`** @ `ENCODER_WORKERS=1`.
 
-### 3.3 Read-your-writes buffer (freshness_test, 30 trials, 30 messages pending)
-* Keyword queries: buffer on finds 100% at encode delays 0/50/150/500 ms; buffer off finds 90% at 0 ms and 0% at 50-500 ms (an earlier 150 ms run gave 43%: the "off" figure depends on timing).
-* Paraphrase queries (150 ms): buffer on finds 73%; about a quarter of paraphrased newest turns are still missed (known limitation).
-* Report as "mechanism works under injected delay X", not as a gain percentage. Lag ~ injected delay + ~20 ms, so it carries no independent information.
+**Medians across 3 repeats (actual wall time):**
+| Policy | Offered | `wall_s` | `served_rps` | `goodput_rps` (≤250ms) | `legacy/nom_s` | `200` | `503` | `all p50` | `all p99` | `srv p99` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `shed` | 10 | 99.9 | 10.0 | 9.9 | 10.0 | 997 | 3 | 39 ms | 214 ms | 214 ms |
+| `shed` | 20 | 50.0 | 20.0 | 20.0 | 20.0 | 1000 | 0 | 32 ms | 68 ms | 68 ms |
+| `shed` | 25 | 40.0 | 24.9 | 24.6 | 24.9 | 995 | 5 | 32 ms | 389 ms | 427 ms |
+| `shed` | 30 | 33.5 | 21.3 | 17.4 | 21.4 | 715 | 285 | 31 ms | 382 ms | 406 ms |
+| `shed` | 35 | 28.7 | 10.0 | 2.4 | 10.0 | 287 | 713 | 25 ms | 342 ms | 489 ms |
+| `shed` | 40 | 25.2 | 10.0 | 3.0 | 10.1 | 253 | 747 | 27 ms | 371 ms | 460 ms |
+| `off` | 10 | 119.0 | 8.4 | 0.3 | 10.0 | 1000 | 0 | 5,644 ms | 27,698 ms | 27,698 ms |
+| `off` | 20 | 87.1 | 11.5 | 0.0 | 20.0 | 1000 | 0 | 28,174 ms | 45,842 ms | 45,842 ms |
+| `off` | 25 | 68.8 | 14.5 | 0.1 | 25.0 | 1000 | 0 | 6,411 ms | 34,301 ms | 34,301 ms |
+| `off` | 30 | 63.6 | 15.7 | 0.5 | 30.0 | 1000 | 0 | 5,565 ms | 31,253 ms | 31,253 ms |
+| `off` | 35 | 79.8 | 12.5 | 0.0 | 35.0 | 1000 | 0 | 39,880 ms | 52,059 ms | 52,059 ms |
+| `off` | 40 | 96.1 | 10.4 | 0.0 | 40.0 | 1000 | 0 | 42,338 ms | 73,194 ms | 73,194 ms |
 
-### 3.4 Load test (3 assistants, 2 sessions, 152 messages, bge on CPU; latency measured from SCHEDULED time)
-| method | offered rps | achieved | p50 ms | p99 ms | degraded | errors | id/session mismatches |
-|---|---|---|---|---|---|---|---|
-| hybrid | 5 | 5.0 | 37 | 67 | 0 | 0 | 0 |
-| ladder | 5 | 5.0 | 32 | 55 | 0 | 0 | 0 |
-| hybrid | 10 | 10.0 | 36 | 56 | 0 | 0 | 0 |
-| hybrid | 20 | 20.0 | 35 | 72 | 0 | 0 | 0 |
-| hybrid | 40 | 1.7 | 671,068 | 676,431 | 0 | 0 | 0 |
-| ladder | 40 | 7.3 | 72,845 | 140,061 | 1200/1200 | 0 | 0 |
+* **Cool-CPU ceiling (`rep=0`, `shed`):** `10–35 rps` served `1000/1000` (`p50 = 31–38 ms`, `p99 = 54–93 ms`); `40 rps` served `849/1000` (`goodput = 31.9 rps`, `all p99 = 297 ms`). Full-pipeline ceiling is **~34–35 rps (~46–48% of the 73.3 rps encode-only ceiling)**.
+* **Thermal throttling / background variance (`rep=1`, `rep=2`):** laptop CPU slowed down during the 45-min continuous run (~8–10 rps sustained). `shed` adapted automatically via its EWMA delay bound to keep `p50 = 25–39 ms` / `p99 = 214–475 ms`, while `off` collapsed catastrophically (`p50 = 29–50 s`, `p99 = 54–94 s`, `goodput ≈ 0.0 rps`).
+* **Does `off` reproduce the v0.2 collapse (671 s p50 / 676 s p99 at 40 rps)?** Qualitatively **yes** (unbounded queueing, zero shedding, 0.0 rps goodput at 40 rps); quantitatively **smaller** (`42.3 s` p50 / `73.2 s` p99 median vs `671 s / 676 s`), because v0.3 already ran `off` with WAL readers + `skey` + `query_pool`, `write_rps = 0`, 1,000 vs 1,200 requests, and a faster CPU (`13.6 ms` encode).
 
-* Healthy up to 20 rps. Between 20 and 40 rps the system saturates and collapses: queues grow without bound, no errors, no load shedding. Ceiling is somewhere in 20-40 rps, not located.
-* No cross-session or wrong-ID results at any load: isolation holds even when overloaded.
-* Hybrid's fall to 1.7 rps is far below a simple capacity ceiling (~25 ms CPU per query suggests very roughly 30 rps). Suspected thread/CPU contention or the Qdrant lock. **Not diagnosed.**
-* Ladder degraded all 1200 requests and sustained 7.3 rps vs hybrid's 1.7, but its p50 was still 73 s: the 250 ms deadline does not bound latency under overload. Suspected cause: the deadline clock starts at handler entry, not at request arrival, so queue time is excluded. **Not verified in code.**
-* **Index-lag figures in the load JSONs (p50 ~350-500 ms, p95 ~1.1 s) mostly measure the seeding burst.** Sample counts 132 / 152 = 92 seed messages (46 per session) + 2 writes/s x duration. They do not rise with read rate (p50 494 -> 393 -> 356 ms at 5/10/20 rps). `write_rps` is the total across sessions, not per assistant. Lag under load needs a test that excludes seeding.
+### 3.3 Earlier v0.2 results retained on `main` (see `evaluation/results/`)
+* **Read-your-writes buffer (`fresh_bge_*`, 30 pending):** keyword 100% found with buffer on vs 0% off (50–500 ms delay); paraphrase at 150 ms: 73% on.
+* **Staleness (`seq_f40_*`, 6 queries, oracle labels):** `include` stale@k = 1.00; `prefer_current` = 0.00.
 
-### 3.5 Latency
-Query embedding ~20 ms on CPU; dense/hybrid p50 ~20-30 ms, sparse ~1-3 ms at 46-663 messages. Tail spikes in the first run vanished with 20 repetitions (warm-up). Nothing here supports a claim about the 250 ms target at scale (its scope is also undefined, see open questions). `run_eval` index lag is a burst (all messages enqueued at once; LoCoMo conv0 merged p50 ~22 s): do not quote it as production lag.
+## 4. Remaining issues / limitations
+1. **`tests/test_concurrency.py::test_parallel_assistants_and_session_isolation` fails under `EMBEDDER=bge`** with default `OVERLOAD_POLICY=shed` (20 simultaneous cold `hybrid` requests exceed `encoder_max_wait_ms=200` and return HTTP 503). Fix options: single-flight coalescing of identical concurrent cold encodes, or explicitly testing isolation with `overload_policy="off"` / `method="ladder"`.
+2. **Laptop thermal throttling** skewed `rep=1` and `rep=2` of `v03_bge_load_sweep.json`. Rerun on a pinned/cooled server with `TORCH_NUM_THREADS` swept (1, 2, 4, 8) and with external `k6`/`wrk2` against `uvicorn` for publishable absolute numbers.
+3. **`EncoderService.ewma_s`** starts at `0.0` (cold-start burst admits before first encode finishes) and mixes multi-chunk ingest batch times with single-query durations.
+4. **`PriorityGate`** has no aging (continuous heavy reads can starve ingest).
+5. **Per-thread SQLite reader connections** (`self._local.db`) are not closed in `SQLiteStore.close()`.
+6. **`late` queue-wait `503`** in `hybrid.py` runs before checking the response cache `self.cache`.
+7. **`msg_ctx1` RRF tuning** was not included in the `v03_locomo_bge_study.json` grid.
+8. **Legacy `overload_sweep_sim_*.json` files** from `feature/v03-stage-e` are simulated and contain the old nominal-seconds `served_rps`/`goodput_rps` bug.
+9. **Still not built / open:** LongMemEval knowledge-update eval, `>= 50` sequential chains with two labellers, automatic supersession detector, answer-level LLM judge, ONNX INT8 encoder, auth/retention, CI workflow.
 
-## 4. Not established / do not claim
-* Sequential datasets (6 queries each): method rankings are noise.
-* Dense-vs-sparse differences on the 8-query smoke set: noise.
-* Merged-chunk gains until the equal-budget comparison is done.
-* Ladder improves retrieval accuracy (it does not, on any dataset so far).
-* Unexplained: `seq_f0_bge.json` (first run) had dense p50 162 ms on 14 messages and the ladder fell back to a cheaper tier (recall 0.56, stale 0.70). The rerun (`seq_f0_bge_rerun.json`) is normal on accuracy but dense p50 is still ~113 ms (vs ~20 ms elsewhere). Cause unknown (suspected background CPU load). Cite the rerun, not the first run.
-* Novelty claims: the literature has not been read in full.
-* The teammate's "ladder 0.50 vs sparse 0.42" is not reproduced by this code (her ladder is different code, never seen).
-
-## 5. Known issues / limitations
-1. Ladder stops *waiting* for a slow encoder thread but cannot kill it; under sustained overload work piles up (observed at 40 rps, section 3.4). Needs a bounded executor / load shedding.
-2. Embedded Qdrant is single-process and serialises searches under a lock; one SQLite connection under a lock. Concurrent queries barely run in parallel (v0.1: 3 concurrent dense queries ~44 ms each vs ~25 ms single).
-3. Supersession is explicit-label only; no detector. Merged chunks blur validity (valid iff anchor valid); with merged chunking, dense stale = 1.00 on smoke because one chunk can hold both old and new messages.
-4. Buffer dense scoring encodes raw message text, not merged text; buffer capped by `BUFFER_MAX` (older pending turns invisible until indexed; `pending_unindexed` reports the true count).
-5. Filters are post-filters. No auth, rate limits, retention policy.
-6. Cache and version counters are in-memory (single process).
-7. Embedder model is hardcoded to `BAAI/bge-small-en-v1.5` in `embedder.py`; RRF is unweighted (`RRF_K=60`).
-8. LoCoMo licence not checked. Do not commit `locomo10.json` or `locomo_conv*.json`; they are generated locally and listed in `.gitignore`.
-9. LoCoMo has few knowledge updates; use LongMemEval knowledge-update questions for staleness.
-10. Sequential datasets: 6 chains. A paper needs >= 50 with two labellers.
-
-## 6. Results map (`evaluation/results/`)
-* `smoke_bge_*`, `smoke_hash_*`: 8-query synthetic set (message / merged / no-buffer). `smoke_message_chunking.json` and `smoke_merged_chunking.json` are **old v0.1 outputs** (before the stop-word fix, no scoring fields): archive or delete.
-* `seq_f{0,10,40}_*`: sequential chains with 0 / 10 / 40 filler messages; `_prefer` / `_include` = validity mode; `seq_f0_bge.json` is the contaminated first run.
-* `locomo{0,1,2}_{bge,hash}[_merged|_strict].json`: LoCoMo conversations.
-* `fresh_bge_kw_d{0,50,150,500}.json`, `fresh_bge_para_d150.json`, `freshness_hash_*`: buffer experiments (kw = keyword queries, para = paraphrase, d = injected encode delay in ms).
-* `load_bge_*`, `load_hash_*`: open-loop load tests (`_r10/_r20/_r40` = offered rps; hash runs are a short in-process smoke test).
-
-## 7. Reconciling with the teammate's repo
-1. Ask her for a `git diff` of her `app/` against our v0.1, or her repo link.
-2. Run `run_eval.py` against her ladder/buffer on the same bge setup and compare. Prefer the implementation with tests and ablation switches; port the other's ideas as flags.
-3. Keep her `NOVELTY_CHECKLIST` rows marked [T] until someone opens the papers.
-
-## 8. Next tasks (priority order)
-1. **Diagnose the 40 rps collapse:** check the Qdrant lock, torch thread count, executor size. Test whether starting the ladder deadline at request arrival bounds latency. Locate the ceiling with 25 / 30 / 35 rps runs.
-2. **Lag-under-load test** that excludes the seed burst (so freshness under concurrent writes can be reported).
-3. **Equal-message-budget scorer**, then rerun message vs merged on LoCoMo.
-4. **Fix dense on per-message chunks** (options: context-window embedding, configurable model name, weighted RRF). Decide how merged chunks interact with validity filtering.
-5. **Mentor questions** (`docs/OPEN_QUESTIONS.md`): what the 250 ms target includes, the 20% metric, datasets, novelty bar, concurrency target.
-6. **Systematic literature review**: the searches and full reads in `docs/NOVELTY_CHECKLIST.md`; verify the [T] rows; read StaleBench (both) and MemStrata fully.
-7. Experiments E1-E9 (`docs/EXPERIMENTS.md`): bootstrap CIs, real-server open-loop load (k6/wrk2), ONNX INT8 encoder, query-embedding cache, bounded executor.
-8. Datasets: LongMemEval converter (knowledge-update track), >= 50 sequential chains with two labellers.
-9. Supersession detector vs oracle labels; answer-level eval with an LLM judge; router crossover study.
-10. Frontend, CI (pytest), Dockerfile, auth/retention decisions.
-
-## 9. How to run (Windows PowerShell)
-```powershell
-$env:EMBEDDER="bge"; $env:HF_HUB_DISABLE_SYMLINKS_WARNING="1"
-pip install -r requirements-dev.txt
-python -m pytest -q
-python demo/demo.py
-python evaluation/scripts/run_eval.py --dataset evaluation/datasets/locomo_conv0.json --k 5 --chunking merged --out evaluation/results/x.json
-python evaluation/scripts/freshness_test.py --encode-delay-ms 150
-python evaluation/scripts/load_test.py --method hybrid --rps 20 --seconds 30 --write-rps 2 --assistants 3
-uvicorn app.main:app
-```
-Config in `.env.example` (real environment variables override `.env`). LoCoMo data: `git clone https://github.com/snap-research/locomo` (raw.githubusercontent.com may be blocked on some networks), copy `data/locomo10.json` to the repo root, then `python evaluation/scripts/make_real_datasets.py --locomo locomo10.json --convs 3`. Do not commit the data.
+## 5. Next tasks (priority order)
+1. Fix or update `test_parallel_assistants_and_session_isolation` (and consider single-flight coalescing for identical concurrent cold query encodes).
+2. Run real `EMBEDDER=bge` `load_sweep` against a real `uvicorn` server (`k6`/`wrk2`), sweeping `TORCH_NUM_THREADS` (1, 2, 4) and `ENCODER_WORKERS` (1, 2), **with `write_rps > 0`** to measure freshness-under-load without thermal throttling.
+3. Test `msg_ctx1` with `rrf_weights` tuning and `EMBEDDER_MODEL` alternatives (e.g., `bge-base`, `e5-small-v2`), plus `method=ladder` load sweep under `bge`.
+4. Add `>= 50` sequential chains / LongMemEval knowledge-update dataset and an answer-level LLM judge.
+5. Check mentor open questions (`docs/OPEN_QUESTIONS.md`) and finish the literature review (`docs/NOVELTY_CHECKLIST.md`).
